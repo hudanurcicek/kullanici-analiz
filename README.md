@@ -2,7 +2,7 @@
 
 Linux kullanıcılarını, oturum (giriş) bilgilerini ve home dizinlerindeki dosya
 sayılarını analiz ederek TXT, CSV ve HTML rapor oluşturan Bash projesi.
-Ubuntu 26.04 LTS üzerinde geliştirilip test edilmiştir.
+
 
 ## Özellikler
 - **Kullanıcı analizi:** gerçek kullanıcılar (UID ≥ UID_MIN), gruplar, sudo yetkisi, hesap durumu
