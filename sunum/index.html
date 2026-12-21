@@ -6,47 +6,48 @@
 <title>Kullanıcı Aktivite Analiz Sistemi – Canlı senaryo</title>
 <style>
 :root{
-  --zemin:#EEF2F6; --beyaz:#fff; --koyu:#17212B; --koyu2:#1F2B36; --yazi:#1B2733; --soluk:#66788A; --cizgi:#DCE3EA;
+  --zemin:#EEF2F6; --beyaz:#fff; --koyu:#17212B; --koyu2:#1F2B36; --yazi:#1B2733; --soluk:#5F7183; --cizgi:#DCE3EA;
   --yesil:#2E8B57; --yesil-acik:#DDF3E5; --sari:#E0A100; --sari-acik:#FFF4D6; --kirmizi:#D64545; --kirmizi-acik:#FDE3E3;
   --mavi:#1F4E79; --mavi-acik:#E3EBF5;
-  --mono:"Ubuntu Mono","DejaVu Sans Mono","Liberation Mono","Courier New",monospace;
-  --sans:"Ubuntu","Noto Sans","DejaVu Sans","Segoe UI",Arial,sans-serif;
+  --mono:"Ubuntu Mono","Cascadia Mono",Consolas,"DejaVu Sans Mono","Liberation Mono","Courier New",monospace;
+  --sans:"Ubuntu","Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:var(--sans);background:var(--zemin);color:var(--yazi);display:grid;grid-template-rows:auto 1fr;height:100vh;overflow:hidden}
 
-/* ---------- üst: sahne çubuğu ---------- */
-header{display:flex;align-items:center;gap:20px;padding:14px 28px;background:var(--beyaz);box-shadow:0 1px 0 var(--cizgi)}
-header .ad{font-weight:700;font-size:17px;white-space:nowrap}
+/* ---------- üst çubuk ---------- */
+header{display:flex;align-items:center;gap:16px;padding:12px 24px;background:var(--beyaz);box-shadow:0 1px 0 var(--cizgi)}
+header .ad{font-weight:700;font-size:16px;white-space:nowrap}
 header .ad span{display:block;font-weight:400;font-size:13px;color:var(--soluk)}
-#sahneler{display:flex;flex:1;gap:6px;justify-content:center}
-#sahneler button{border:0;background:transparent;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:20px;color:var(--soluk);font-size:14px;white-space:nowrap}
-#sahneler button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--zemin);font-size:12px;font-weight:700}
+#sahneler{display:flex;flex:1;gap:4px;justify-content:center;min-width:0}
+#sahneler button{border:0;background:transparent;cursor:pointer;font:inherit;display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:20px;color:var(--soluk);font-size:14px;white-space:nowrap}
+#sahneler button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--zemin);font-size:12px;font-weight:700;flex:none}
 #sahneler button.gecti{color:var(--yesil)}
 #sahneler button.gecti i{background:var(--yesil-acik)}
 #sahneler button.simdi{background:var(--yesil);color:#fff}
 #sahneler button.simdi i{background:rgba(255,255,255,.25);color:#fff}
-#ipucu{display:flex;gap:8px;white-space:nowrap}
-#ipucu button{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--zemin);color:var(--yazi)}
-#ipucu #b-ileri{background:var(--yesil);color:#fff}
-#ipucu button:focus-visible{outline:3px solid var(--sari)}
-kbd{font-family:var(--mono);background:var(--zemin);border:1px solid var(--cizgi);border-radius:5px;padding:0 6px}
+@media (max-width:1560px){ #sahneler button:not(.simdi) span{display:none} header .ad span{display:none} }
+@media (max-width:1100px){ header .ad{display:none} }
+#gezinme{display:flex;gap:8px;white-space:nowrap}
+#gezinme button{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--zemin);color:var(--yazi)}
+#gezinme #b-ileri{background:var(--yesil);color:#fff}
+#gezinme button:focus-visible{outline:3px solid var(--sari)}
 
 /* ---------- ana alan ---------- */
-main{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:24px;padding:22px 28px 24px;min-height:0}
+main{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);gap:22px;padding:20px 24px 22px;min-height:0}
+main.tur{grid-template-columns:minmax(0,2.15fr) minmax(300px,1fr)}
 
-/* terminal penceresi */
 .pencere{display:flex;flex-direction:column;background:var(--koyu);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(23,33,43,.25);min-height:0}
 .pencere-ust{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#0F171E}
 .noktalar{display:flex;gap:7px}
 .noktalar b{width:12px;height:12px;border-radius:50%;background:#FF5F57}
 .noktalar b:nth-child(2){background:#FEBC2E}.noktalar b:nth-child(3){background:#28C840}
 #sekmeler{display:flex;gap:4px}
-#sekmeler div{padding:6px 14px;border-radius:8px;font-size:13px;color:#8FA0AE;transition:all .2s}
+#sekmeler div{padding:6px 14px;border-radius:8px;font-size:13px;color:#8FA0AE}
 #sekmeler div.aktif{background:var(--koyu2);color:#fff}
 .ekran-kap{position:relative;flex:1;min-height:0}
-#ekran{position:absolute;inset:0;overflow:hidden;padding:18px 20px;font-family:var(--mono);font-size:19px;line-height:1.35;color:#E6EDF3;white-space:pre-wrap;word-break:break-all}
+#ekran{position:absolute;inset:0;overflow:hidden;padding:16px 20px;font-family:var(--mono);font-size:19px;line-height:1.35;color:#E6EDF3;white-space:pre-wrap;word-break:break-all}
 #ekran .p{color:#7EE2A8}
 #ekran .k{color:#fff}
 #ekran .c{color:#7C8B98}
@@ -54,50 +55,41 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax
 .imlec{display:inline-block;width:.55em;height:1.05em;vertical-align:text-bottom;background:#E6EDF3;animation:yan 1s steps(1) infinite}
 @keyframes yan{50%{opacity:0}}
 
-/* whiptail (terminal içinde) */
-#wt{position:absolute;inset:0;background:#2B4C9B;display:none;place-items:center;font-family:var(--mono);font-size:18px;white-space:pre}
-#wt.acik{display:grid}
-.wt-kutu{background:#C8C8C8;color:#000;min-width:62%;max-width:92%;box-shadow:10px 10px 0 rgba(0,0,0,.6);padding:4px 26px 18px;position:relative;border:2px solid #fff}
-.wt-baslik{text-align:center;color:#C00;margin:-14px auto 10px;background:#C8C8C8;width:max-content;padding:0 8px}
-.wt-metin{margin:10px 0 14px;white-space:pre-wrap}
-.wt-liste{border:1px solid #888;padding:6px 0;margin:0 0 14px}
-.wt-liste div{padding:1px 14px}
+/* whiptail */
+#wt{position:absolute;inset:0;background:#2B4C9B;display:none;place-items:center;font-family:var(--mono);white-space:pre;padding:10px}
+#wt.acik{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.wt-kutu{justify-self:center;align-self:center;min-width:0;min-height:0;background:#C8C8C8;color:#000;box-shadow:.6em .6em 0 rgba(0,0,0,.6);padding:.3em 1.4em 1em;position:relative;border:2px solid #fff;max-width:100%;max-height:100%;display:flex;flex-direction:column}
+.wt-baslik{text-align:center;color:#C00;margin:-.95em auto .5em;background:#C8C8C8;width:max-content;max-width:100%;padding:0 .4em;overflow:hidden}
+.wt-metin{margin:.5em 0 .8em;white-space:pre-wrap}
+.wt-liste{border:1px solid #888;padding:.3em 0;margin:0 0 .8em}
+.wt-liste div{padding:0 .8em}
 .wt-liste div.sec{background:#C00;color:#fff}
-.wt-dugmeler{display:flex;justify-content:center;gap:60px}
-.wt-dugmeler span{padding:0 6px}
+.wt-dugmeler{display:flex;justify-content:center;gap:3.5em;flex:none}
+.wt-dugmeler span{padding:0 .3em}
 .wt-dugmeler span.sec{background:#C00;color:#fff}
-
-/* tarayıcı */
-#tarayici{position:absolute;inset:22px 28px 24px;display:none;flex-direction:column;background:#F9F9FB;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(23,33,43,.3);z-index:5}
-#tarayici.acik{display:flex;animation:belir .45s ease}
-@keyframes belir{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-.ff-ust{background:#E8E8ED;padding:8px 12px 0;display:flex;align-items:flex-end;gap:12px}
-.ff-sekme{background:#F9F9FB;border-radius:8px 8px 0 0;padding:8px 16px;font-size:13px;display:flex;gap:8px;align-items:center;max-width:420px}
-.ff-sekme::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--mavi)}
-.ff-adres{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#F9F9FB;border-bottom:1px solid #DDD}
-.ff-adres span{color:#888;font-size:16px}
-.ff-adres div{flex:1;background:#EDEDF0;border-radius:6px;padding:6px 12px;font-size:13px;color:#333;font-family:var(--sans)}
-#rapor{flex:1;overflow:auto;scroll-behavior:smooth}
+.wt-kutu.tb{width:100%;height:100%;justify-self:stretch;align-self:stretch}
+.wt-tb{flex:1;min-height:0;overflow:auto;background:#C8C8C8;border:1px solid #888;padding:.3em .6em;margin:.2em 0 .7em;white-space:pre;scroll-behavior:smooth;line-height:1.3}
+.wt-tb span{display:block;min-height:1.3em}
+.wt-tb span.vurgu{background:#FFE27A;font-weight:700}
 
 /* sağ panel */
-#panel{display:flex;flex-direction:column;gap:18px;min-height:0;overflow:auto}
-.kart{background:var(--beyaz);border-radius:14px;box-shadow:0 2px 10px rgba(23,33,43,.07);padding:20px 22px}
-#anlatim h2{margin:0 0 8px;font-size:24px;line-height:1.2}
-#anlatim p{margin:0;font-size:18px;line-height:1.5;color:#33414E}
-#fonksiyon{display:none;margin-top:14px;align-items:center;gap:10px;font-size:14px;color:var(--soluk)}
+#panel{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto}
+.kart{background:var(--beyaz);border-radius:14px;box-shadow:0 2px 10px rgba(23,33,43,.07);padding:18px 20px}
+#anlatim h2{margin:0 0 8px;font-size:23px;line-height:1.2}
+#anlatim p{margin:0;font-size:17.5px;line-height:1.5;color:#33414E;white-space:pre-line}
+#fonksiyon{display:none;margin-top:12px;align-items:center;gap:10px;font-size:14px;color:var(--soluk);flex-wrap:wrap}
 #fonksiyon.acik{display:flex}
-#fonksiyon code{font-family:var(--mono);font-size:15px;background:var(--koyu);color:#7EE2A8;padding:4px 10px;border-radius:6px}
+#fonksiyon code{font-family:var(--mono);font-size:14.5px;background:var(--koyu);color:#7EE2A8;padding:4px 10px;border-radius:6px}
 
-/* zeynep kartı */
 #kisi .bas{display:flex;align-items:center;gap:14px}
-#kisi .avatar{width:52px;height:52px;border-radius:50%;background:var(--mavi);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
-#kisi .bas h3{margin:0;font-size:22px}
+#kisi .avatar{width:50px;height:50px;border-radius:50%;background:var(--mavi);color:#fff;display:grid;place-items:center;font-size:23px;font-weight:700;flex:none}
+#kisi .bas h3{margin:0;font-size:21px}
 #kisi .bas small{color:var(--soluk);font-size:13px}
-#rozet{margin-left:auto;padding:5px 14px;border-radius:14px;font-weight:700;font-size:14px}
-.r-yok{background:var(--kirmizi-acik);color:#A12121}.r-aktif{background:var(--yesil-acik);color:#17692F}.r-normal{background:var(--mavi-acik);color:var(--mavi)}
-.olcum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+#rozet{margin-left:auto;padding:5px 14px;border-radius:14px;font-weight:700;font-size:14px;white-space:nowrap}
+.r-yok{background:var(--kirmizi-acik);color:#A12121}.r-aktif{background:var(--yesil-acik);color:#17692F}
+.olcum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .olcum div{background:var(--zemin);border-radius:10px;padding:10px 12px}
-.olcum b{display:block;font-size:28px;line-height:1.1}
+.olcum b{display:block;font-size:27px;line-height:1.1}
 .olcum small{font-size:12.5px;color:var(--soluk)}
 .olcum div.uyarili{background:var(--sari-acik)}
 .olcum div.uyarili b{color:#9A6A00}
@@ -105,7 +97,7 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax
 .boyut .ust{display:flex;justify-content:space-between;font-size:13px;color:var(--soluk);margin-bottom:6px}
 .boyut .ust b{color:var(--yazi);font-size:15px}
 .bar{position:relative;height:14px;background:var(--zemin);border-radius:7px}
-.bar div{height:100%;border-radius:7px;background:var(--yesil);width:0;transition:width 1s ease,background .3s}
+.bar div{height:100%;border-radius:7px;background:var(--yesil);width:0;transition:width 1s ease}
 .bar div.asti{background:var(--kirmizi)}
 .bar i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--yazi);left:calc(500/700*100%)}
 .bar em{position:absolute;top:18px;font-size:11px;color:var(--soluk);font-style:normal;left:calc(500/700*100%);transform:translateX(-50%)}
@@ -115,44 +107,73 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax
 #uyarilar p{margin:0;font-size:14px;color:var(--soluk)}
 #kisi.yok{opacity:.55}
 .parla{animation:parla 1.2s ease}
-@keyframes parla{0%{box-shadow:0 0 0 0 rgba(224,161,0,.0)}25%{box-shadow:0 0 0 4px rgba(224,161,0,.6);background:var(--sari-acik)}100%{box-shadow:0 0 0 0 rgba(224,161,0,0)}}
+@keyframes parla{25%{box-shadow:0 0 0 4px rgba(224,161,0,.6);background:var(--sari-acik)}}
 
-/* açılış ve özet ekranları */
-.tam{position:absolute;inset:0;padding:22px 28px 24px;display:none;z-index:6;background:var(--zemin)}
+/* menü haritası */
+#harita h3{margin:0 0 10px;font-size:15px;color:var(--soluk);font-weight:600}
+#harita ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#harita li{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;font-size:15px;color:var(--soluk)}
+#harita li b{font-family:var(--mono);width:20px;height:20px;border-radius:5px;display:grid;place-items:center;background:var(--zemin);font-size:13px;flex:none}
+#harita li.gezildi{color:var(--yazi)}
+#harita li.gezildi::after{content:"✓";margin-left:auto;color:var(--yesil);font-weight:700}
+#harita li.simdi{background:var(--yesil);color:#fff;font-weight:600}
+#harita li.simdi b{background:rgba(255,255,255,.25);color:#fff}
+#harita li.simdi::after{content:"";}
+.gizli{display:none !important}
+@media (max-height:820px){#harita li{padding:4px 10px;font-size:14px}#harita h3{margin-bottom:6px}#anlatim p{font-size:16.5px}}
+
+/* tarayıcı */
+#tarayici{position:absolute;inset:20px 24px 22px;display:none;flex-direction:column;background:#F9F9FB;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(23,33,43,.3);z-index:5}
+#tarayici.acik{display:flex;animation:belir .45s ease}
+@keyframes belir{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.ff-ust{background:#E8E8ED;padding:8px 12px 0;display:flex}
+.ff-sekme{background:#F9F9FB;border-radius:8px 8px 0 0;padding:8px 16px;font-size:13px;display:flex;gap:8px;align-items:center;max-width:420px;white-space:nowrap;overflow:hidden}
+.ff-sekme::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--mavi);flex:none}
+.ff-adres{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#F9F9FB;border-bottom:1px solid #DDD}
+.ff-adres span{color:#888;font-size:16px}
+.ff-adres div{flex:1;background:#EDEDF0;border-radius:6px;padding:6px 12px;font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rapor{flex:1;overflow:auto;scroll-behavior:smooth}
+#balon{position:absolute;right:24px;bottom:24px;width:min(460px,40%);z-index:7;display:none}
+#balon.acik{display:block;animation:belir .4s ease}
+#balon .kart{box-shadow:0 14px 34px rgba(23,33,43,.28)}
+#balon h2{margin:0 0 6px;font-size:21px}
+#balon p{margin:0;font-size:16.5px;line-height:1.45;color:#33414E}
+
+/* açılış ve özet */
+.tam{position:absolute;inset:0;padding:20px 24px 22px;display:none;z-index:6;background:var(--zemin)}
 .tam.acik{display:flex;animation:belir .4s ease}
 #giris{flex-direction:column;justify-content:center;align-items:center;text-align:center}
-#giris h1{font-size:46px;margin:0 0 10px}
-#giris p{font-size:21px;color:var(--soluk);margin:0 0 40px}
-.uclu{display:flex;align-items:center;gap:22px}
-.uclu div{background:var(--beyaz);border-radius:14px;padding:22px 30px;box-shadow:0 2px 10px rgba(23,33,43,.07);font-size:19px;min-width:220px}
-.uclu div b{display:block;font-size:30px;margin-bottom:6px}
-.uclu span{font-size:30px;color:var(--soluk)}
-#giris .bas-ipucu{margin-top:44px;font-size:16px;color:var(--soluk)}
-#ozet{flex-direction:column;justify-content:center;padding:0 7%}
-#ozet h1{font-size:36px;margin:0 0 26px}
-.esle{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:12px 0;margin-bottom:14px}
-.esle>div{background:var(--beyaz);border-radius:12px;padding:16px 20px;font-size:19px;box-shadow:0 2px 10px rgba(23,33,43,.06)}
-.esle>div code{font-family:var(--mono);background:var(--koyu);color:#7EE2A8;padding:3px 8px;border-radius:6px;font-size:16px}
-.esle>span{text-align:center;font-size:28px;color:var(--yesil)}
-.esle small{display:block;color:var(--soluk);font-size:14px;margin-top:4px}
-#ozet .not{margin-top:20px;font-size:17px;color:var(--soluk)}
-
-/* tarayıcı üstündeki açıklama balonu */
-#balon{position:absolute;right:28px;bottom:28px;width:min(470px,40%);z-index:7;display:none}
-#balon.acik{display:block;animation:belir .4s ease}
-#balon .kart{box-shadow:0 14px 34px rgba(23,33,43,.28);border-left:0}
-#balon h2{margin:0 0 6px;font-size:21px}
-#balon p{margin:0;font-size:17px;line-height:1.45;color:#33414E}
+#giris h1{font-size:44px;margin:0 0 10px}
+#giris p{font-size:20px;color:var(--soluk);margin:0 0 36px}
+.uclu{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}
+.uclu div{background:var(--beyaz);border-radius:14px;padding:20px 28px;box-shadow:0 2px 10px rgba(23,33,43,.07);font-size:19px;min-width:210px}
+.uclu div b{display:block;font-size:28px;margin-bottom:6px}
+.uclu div small{color:var(--soluk)}
+.uclu span{font-size:28px;color:var(--soluk)}
+#giris .bas-ipucu{margin-top:40px;font-size:16px;color:var(--soluk)}
+kbd{font-family:var(--mono);background:var(--beyaz);border:1px solid var(--cizgi);border-radius:5px;padding:0 6px}
+#ozet{flex-direction:column;justify-content:center;padding:0 6%;overflow:auto}
+#ozet h1{font-size:32px;margin:0 0 18px}
+.esle{display:grid;grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);align-items:center;margin-bottom:10px}
+.esle>div{background:var(--beyaz);border-radius:12px;padding:12px 18px;font-size:18px;box-shadow:0 2px 10px rgba(23,33,43,.06)}
+.esle>div code{font-family:var(--mono);background:var(--koyu);color:#7EE2A8;padding:2px 8px;border-radius:6px;font-size:15px}
+.esle>span{text-align:center;font-size:26px;color:var(--yesil)}
+.esle small{display:block;color:var(--soluk);font-size:13.5px;margin-top:3px}
+#ozet h2{font-size:20px;margin:16px 0 10px}
+.menuler{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.menuler div{background:var(--beyaz);border-radius:10px;padding:10px 12px;font-size:14.5px;box-shadow:0 2px 10px rgba(23,33,43,.06)}
+.menuler b{font-family:var(--mono);color:var(--yesil);margin-right:6px}
+#ozet .not{margin-top:16px;font-size:16px;color:var(--soluk)}
 </style>
 </head>
 <body>
 <header>
   <div class="ad">Kullanıcı Aktivite Analiz Sistemi<span>Canlı senaryo: bir kullanıcının izinde</span></div>
   <nav id="sahneler"></nav>
-  <div id="ipucu"><button id="b-geri" aria-label="Geri">←</button><button id="b-ileri" aria-label="İleri">İleri →</button></div>
+  <div id="gezinme"><button id="b-geri" aria-label="Geri">←</button><button id="b-ileri" aria-label="İleri">İleri →</button></div>
 </header>
 
-<main>
+<main id="ana">
   <section class="pencere">
     <div class="pencere-ust">
       <div class="noktalar"><b></b><b></b><b></b></div>
@@ -184,6 +205,10 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax
       </div>
       <div id="uyarilar"></div>
     </div>
+    <div class="kart gizli" id="harita">
+      <h3>Menüde gezdiklerimiz</h3>
+      <ol id="h-liste"></ol>
+    </div>
   </aside>
 
   <section id="tarayici">
@@ -195,94 +220,145 @@ main{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax
 
   <section class="tam" id="giris">
     <h1>Bir kullanıcının izinde</h1>
-    <p>Terminalde yaptığımız her hareket, programımızın raporunda nasıl görünüyor?</p>
+    <p>Terminalde yaptığımız her hareket, programımızın menüsünde ve raporunda nasıl görünüyor?</p>
     <div class="uclu">
-      <div><b>⌨</b>Terminal<br><small style="color:var(--soluk)">zeynep bir şeyler yapar</small></div><span>→</span>
-      <div><b>⚙</b>Program<br><small style="color:var(--soluk)">Linux kayıtlarını okur</small></div><span>→</span>
-      <div><b>▦</b>Rapor<br><small style="color:var(--soluk)">menü ve HTML</small></div>
+      <div><b>⌨</b>Terminal<br><small>zeynep bir şeyler yapar</small></div><span>→</span>
+      <div><b>☰</b>Menü<br><small>10 seçeneğin hepsi</small></div><span>→</span>
+      <div><b>▦</b>Rapor<br><small>TXT · CSV · HTML</small></div>
     </div>
-    <div class="bas-ipucu">Başlamak için <kbd>→</kbd> veya <kbd>Boşluk</kbd></div>
+    <div class="bas-ipucu">Başlamak için <kbd>→</kbd>, <kbd>Boşluk</kbd> veya <b>İleri →</b></div>
   </section>
 
   <section class="tam" id="ozet">
-    <h1>Terminalde yaptıklarımız → raporda gördüklerimiz</h1>
-    <div class="esle"><div><code>sudo adduser zeynep</code><small>yeni kullanıcı</small></div><span>→</span><div>Kullanıcı tablosunda yeni satır<small>kodda adı geçmiyor; program /etc/passwd'den kendisi buluyor</small></div></div>
-    <div class="esle"><div>3 kez yanlış şifre<small>ssh zeynep@localhost</small></div><span>→</span><div>Başarısız giriş: 3 ve uyarı<small>sistem günlüğünden (journal) sayılıyor</small></div></div>
-    <div class="esle"><div>Doğru şifreyle giriş<small>oturum açık</small></div><span>→</span><div>Durum: Aktif · “Şu an bağlı” sayısı<small>açık oturumlar loginctl'den okunuyor</small></div></div>
-    <div class="esle"><div><code>fallocate -l 600M</code><small>büyük dosya</small></div><span>→</span><div>Boyut 601M ve “500M sınırı aşıldı” uyarısı<small>find ve du ile ölçülüyor</small></div></div>
+    <h1>Terminalde yaptıklarımız → programda gördüklerimiz</h1>
+    <div class="esle"><div><code>sudo adduser zeynep</code><small>yeni kullanıcı</small></div><span>→</span><div>Listede yeni satır (menü 1)<small>kodda adı geçmiyor; program /etc/passwd'den kendisi buluyor</small></div></div>
+    <div class="esle"><div>3 kez yanlış şifre<small>ssh zeynep@localhost</small></div><span>→</span><div>Başarısız: 3 ve uyarı (menü 2, raporlar)<small>sistem günlüğünden (journalctl) sayılıyor</small></div></div>
+    <div class="esle"><div>Doğru şifreyle giriş<small>oturum açık</small></div><span>→</span><div>Durum: AKTIF · anlık oturumlarda pts/1<small>loginctl ve last'tan okunuyor</small></div></div>
+    <div class="esle"><div><code>fallocate -l 600M</code><small>dosyalar</small></div><span>→</span><div>8 dosya, 601M ve “500M aşıldı” uyarısı (menü 3, 4)<small>find ve du ile ölçülüyor</small></div></div>
+    <h2>Menünün tamamı</h2>
+    <div class="menuler">
+      <div><b>1</b>Kullanıcılar</div><div><b>2</b>Oturumlar</div><div><b>3</b>Home dizinleri</div><div><b>4</b>Tek kullanıcı</div><div><b>5</b>TXT · CSV · HTML</div>
+      <div><b>6</b>Eski raporlar</div><div><b>7</b>cron (23:30)</div><div><b>8</b>Ayarlar</div><div><b>9</b>Log kayıtları</div><div><b>0</b>Çıkış</div>
+    </div>
     <div class="not">Hiçbir değeri elle girmedik: program her çalıştığında Linux'un kendi kayıtlarını okuyor.</div>
   </section>
 </main>
 
 <script>
 const RAPOR = "<style>\n  :host { --ana:#1f4e79; --zemin:#f4f6f9; --kart:#fff; --cizgi:#dde3ea; --yazi:#1d2733; --soluk:#5b6878; }\n  * { box-sizing:border-box; }\n  .govde { margin:0; font-family:\"Segoe UI\",Ubuntu,Arial,sans-serif; background:var(--zemin); color:var(--yazi); }\n  header { background:var(--ana); color:#fff; padding:28px 40px; }\n  header h1 { margin:0 0 6px; font-size:26px; }\n  header p { margin:2px 0; opacity:.85; font-size:14px; }\n  main { max-width:1200px; margin:0 auto; padding:28px 40px 60px; }\n  h2 { font-size:19px; color:var(--ana); border-bottom:2px solid var(--cizgi); padding-bottom:6px; margin-top:36px; }\n  .kartlar { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }\n  .kart { background:var(--kart); border:1px solid var(--cizgi); border-radius:10px; padding:16px; }\n  .kart .deger { font-size:28px; font-weight:700; color:var(--ana); }\n  .kart .etiket { font-size:13px; color:var(--soluk); margin-top:4px; }\n  table { width:100%; border-collapse:collapse; background:var(--kart); border:1px solid var(--cizgi); border-radius:10px; overflow:hidden; font-size:14px; }\n  th { background:#e9eef4; text-align:left; padding:10px; font-size:13px; color:var(--soluk); }\n  td { padding:9px 10px; border-top:1px solid var(--cizgi); }\n  td.sayi, th.sayi { text-align:right; font-variant-numeric:tabular-nums; }\n  .rozet { padding:3px 10px; border-radius:12px; font-size:12px; font-weight:600; }\n  .aktif { background:#d6f5df; color:#17692f; }\n  .normal { background:#e3ebf5; color:#1f4e79; }\n  .pasif { background:#ffe8c7; color:#8a4b00; }\n  .yok { background:#fde0e0; color:#a12121; }\n  .cubuk { background:#e9eef4; border-radius:4px; height:10px; min-width:120px; }\n  .cubuk div { background:var(--ana); height:10px; border-radius:4px; }\n  .uyari { background:#fff8e6; border-left:4px solid #e0a100; padding:10px 14px; margin:6px 0; border-radius:4px; }\n  .tamam { background:#eaf7ee; border-left:4px solid #2e8b57; padding:10px 14px; border-radius:4px; }\n  details { background:var(--kart); border:1px solid var(--cizgi); border-radius:10px; margin:10px 0; padding:12px 16px; }\n  summary { cursor:pointer; font-weight:600; }\n  .ikili { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:12px; }\n  .ikili h4 { margin:6px 0; font-size:14px; color:var(--soluk); }\n  .ikili table { font-size:13px; }\n  pre { background:#1d2733; color:#e6edf3; padding:14px; border-radius:8px; overflow-x:auto; }\n  footer { text-align:center; color:var(--soluk); font-size:12px; margin-top:40px; }\n<\/style><div class=\"govde\">\n<header>\n  <h1>Kullanıcı Aktivite Analiz Raporu<\/h1>\n  <p><b>Makine:<\/b> hudanur-VirtualBox &nbsp;|&nbsp; <b>Sistem:<\/b> Ubuntu 26.04.1 LTS (Kernel 7.0.0-48-generic)<\/p>\n  <p><b>Rapor tarihi:<\/b> 20.12.2026 14:06:12 &nbsp;|&nbsp; <b>Çalışma süresi:<\/b> 5 hours, 2 minutes<\/p>\n  <p><b>Ayarlar:<\/b> son 7 gün aktivite, 30 gün pasiflik sınırı<\/p>\n<\/header>\n<main>\n\n<h2>Genel Özet<\/h2>\n<div class=\"kartlar\">\n  <div class=\"kart\"><div class=\"deger\">5<\/div><div class=\"etiket\">Analiz edilen kullanıcı<\/div><\/div>\n  <div class=\"kart\"><div class=\"deger\">2<\/div><div class=\"etiket\">Şu an bağlı<\/div><\/div>\n  <div class=\"kart\"><div class=\"deger\">1<\/div><div class=\"etiket\">Pasif / hiç giriş yok<\/div><\/div>\n  <div class=\"kart\"><div class=\"deger\">7<\/div><div class=\"etiket\">Başarısız giriş denemesi<\/div><\/div>\n  <div class=\"kart\"><div class=\"deger\">11817<\/div><div class=\"etiket\">Home dizinlerinde dosya<\/div><\/div>\n  <div class=\"kart\"><div class=\"deger\">1.2G<\/div><div class=\"etiket\">Toplam home boyutu<\/div><\/div>\n<\/div>\n\n<h2>Kullanıcı Tablosu<\/h2>\n<table>\n<tr><th>Kullanıcı<\/th><th class=\"sayi\">UID<\/th><th>Durum<\/th><th>Sudo<\/th><th>Hesap<\/th>\n<th class=\"sayi\">Giriş<\/th><th class=\"sayi\">Başarısız<\/th><th>Son giriş<\/th>\n<th class=\"sayi\">Dosya<\/th><th>Dosya oranı<\/th><th class=\"sayi\">Son 7 gün<\/th><th class=\"sayi\">Boyut<\/th><\/tr>\n<tr><td><b>hudanur<\/b><\/td><td class=\"sayi\">1000<\/td><td><span class=\"rozet aktif\">Aktif<\/span><\/td>\n<td>EVET<\/td><td>ACIK<\/td><td class=\"sayi\">12<\/td><td class=\"sayi\">0<\/td>\n<td>20.12.2026 09:12<\/td><td class=\"sayi\">11665<\/td>\n<td><div class=\"cubuk\"><div style=\"width:100%\"><\/div><\/div><\/td>\n<td class=\"sayi\">312<\/td><td class=\"sayi\">580M<\/td><\/tr>\n<tr><td><b>ali<\/b><\/td><td class=\"sayi\">1001<\/td><td><span class=\"rozet normal\">Normal<\/span><\/td>\n<td>HAYIR<\/td><td>ACIK<\/td><td class=\"sayi\">3<\/td><td class=\"sayi\">1<\/td>\n<td>12.12.2026 13:49<\/td><td class=\"sayi\">38<\/td>\n<td><div class=\"cubuk\"><div style=\"width:0%\"><\/div><\/div><\/td>\n<td class=\"sayi\">28<\/td><td class=\"sayi\">288K<\/td><\/tr>\n<tr><td><b>ayse<\/b><\/td><td class=\"sayi\">1002<\/td><td><span class=\"rozet normal\">Normal<\/span><\/td>\n<td>HAYIR<\/td><td>ACIK<\/td><td class=\"sayi\">1<\/td><td class=\"sayi\">3<\/td>\n<td>12.12.2026 13:50<\/td><td class=\"sayi\">96<\/td>\n<td><div class=\"cubuk\"><div style=\"width:0%\"><\/div><\/div><\/td>\n<td class=\"sayi\">82<\/td><td class=\"sayi\">720K<\/td><\/tr>\n<tr><td><b>mehmet<\/b><\/td><td class=\"sayi\">1003<\/td><td><span class=\"rozet yok\">Hiç giriş yok<\/span><\/td>\n<td>HAYIR<\/td><td>ACIK<\/td><td class=\"sayi\">0<\/td><td class=\"sayi\">0<\/td>\n<td>-<\/td><td class=\"sayi\">10<\/td>\n<td><div class=\"cubuk\"><div style=\"width:0%\"><\/div><\/div><\/td>\n<td class=\"sayi\">6<\/td><td class=\"sayi\">80K<\/td><\/tr>\n<tr><td><b>zeynep<\/b><\/td><td class=\"sayi\">1004<\/td><td><span class=\"rozet aktif\">Aktif<\/span><\/td>\n<td>HAYIR<\/td><td>ACIK<\/td><td class=\"sayi\">1<\/td><td class=\"sayi\">3<\/td>\n<td>20.12.2026 14:03<\/td><td class=\"sayi\">8<\/td>\n<td><div class=\"cubuk\"><div style=\"width:0%\"><\/div><\/div><\/td>\n<td class=\"sayi\">7<\/td><td class=\"sayi\">601M<\/td><\/tr>\n<\/table>\n<h2>Uyarılar<\/h2>\n<div class=\"uyari\">&#9888; hudanur: home dizini 580M, sinir olan 500M asilmis.<\/div>\n<div class=\"uyari\">&#9888; ayse: 3 basarisiz giris denemesi var (esik: 3).<\/div>\n<div class=\"uyari\">&#9888; mehmet: sisteme hic giris yapmamis.<\/div>\n<div class=\"uyari\">&#9888; zeynep: 3 basarisiz giris denemesi var (esik: 3).<\/div>\n<div class=\"uyari\">&#9888; zeynep: home dizini 601M, sinir olan 500M asilmis.<\/div>\n<h2>Kullanıcı Detayları<\/h2>\n<details><summary>hudanur &nbsp; <span class=\"rozet aktif\">Aktif<\/span><\/summary>\n<p><b>Home:<\/b> /home/hudanur &nbsp;|&nbsp; <b>Kabuk:<\/b> /bin/bash &nbsp;|&nbsp; <b>Gruplar:<\/b> hudanur,adm,cdrom,sudo,dip,plugdev,users,lpadmin<\/p>\n<p><b>Dosya:<\/b> 11665 &nbsp;|&nbsp; <b>Dizin:<\/b> 1402 &nbsp;|&nbsp; <b>Gizli dosya:<\/b> 9 &nbsp;|&nbsp; <b>Boyut:<\/b> 580M<\/p>\n<div class=\"ikili\"><div><h4>Dosya türleri<\/h4><table><tr><th>Uzantı<\/th><th class=\"sayi\">Adet<\/th><\/tr>\n<tr><td>png<\/td><td class=\"sayi\">3120<\/td><\/tr>\n<tr><td>js<\/td><td class=\"sayi\">2045<\/td><\/tr>\n<tr><td>(uzantisiz)<\/td><td class=\"sayi\">1610<\/td><\/tr>\n<tr><td>json<\/td><td class=\"sayi\">1288<\/td><\/tr>\n<tr><td>txt<\/td><td class=\"sayi\">940<\/td><\/tr>\n<tr><td>jpg<\/td><td class=\"sayi\">612<\/td><\/tr>\n<tr><td>sh<\/td><td class=\"sayi\">455<\/td><\/tr>\n<tr><td>pdf<\/td><td class=\"sayi\">301<\/td><\/tr>\n<\/table><\/div><div><h4>En büyük 5 dosya<\/h4><table><tr><th class=\"sayi\">Boyut<\/th><th>Dosya<\/th><\/tr>\n<tr><td class=\"sayi\">312M<\/td><td>/home/hudanur/Downloads/ubuntu-26.04-desktop.iso.part<\/td><\/tr>\n<tr><td class=\"sayi\">96M<\/td><td>/home/hudanur/.cache/mozilla/firefox/cache2/entries/4F1A<\/td><\/tr>\n<tr><td class=\"sayi\">41M<\/td><td>/home/hudanur/snap/firefox/common/places.sqlite<\/td><\/tr>\n<tr><td class=\"sayi\">18M<\/td><td>/home/hudanur/Belgeler/sunum.pdf<\/td><\/tr>\n<tr><td class=\"sayi\">9.2M<\/td><td>/home/hudanur/Resimler/ekran.png<\/td><\/tr>\n<\/table><\/div><\/div><\/details>\n<details><summary>ali &nbsp; <span class=\"rozet normal\">Normal<\/span><\/summary>\n<p><b>Home:<\/b> /home/ali &nbsp;|&nbsp; <b>Kabuk:<\/b> /bin/bash &nbsp;|&nbsp; <b>Gruplar:<\/b> ali<\/p>\n<p><b>Dosya:<\/b> 38 &nbsp;|&nbsp; <b>Dizin:<\/b> 3 &nbsp;|&nbsp; <b>Gizli dosya:<\/b> 3 &nbsp;|&nbsp; <b>Boyut:<\/b> 288K<\/p>\n<div class=\"ikili\"><div><h4>Dosya türleri<\/h4><table><tr><th>Uzantı<\/th><th class=\"sayi\">Adet<\/th><\/tr>\n<tr><td>txt<\/td><td class=\"sayi\">15<\/td><\/tr>\n<tr><td>jpg<\/td><td class=\"sayi\">15<\/td><\/tr>\n<tr><td>sh<\/td><td class=\"sayi\">5<\/td><\/tr>\n<tr><td>(uzantisiz)<\/td><td class=\"sayi\">3<\/td><\/tr>\n<\/table><\/div><div><h4>En büyük 5 dosya<\/h4><table><tr><th class=\"sayi\">Boyut<\/th><th>Dosya<\/th><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ali/resimler/foto_1.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ali/resimler/foto_10.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ali/resimler/foto_11.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ali/resimler/foto_12.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ali/resimler/foto_13.jpg<\/td><\/tr>\n<\/table><\/div><\/div><\/details>\n<details><summary>ayse &nbsp; <span class=\"rozet normal\">Normal<\/span><\/summary>\n<p><b>Home:<\/b> /home/ayse &nbsp;|&nbsp; <b>Kabuk:<\/b> /bin/bash &nbsp;|&nbsp; <b>Gruplar:<\/b> ayse<\/p>\n<p><b>Dosya:<\/b> 96 &nbsp;|&nbsp; <b>Dizin:<\/b> 3 &nbsp;|&nbsp; <b>Gizli dosya:<\/b> 3 &nbsp;|&nbsp; <b>Boyut:<\/b> 720K<\/p>\n<div class=\"ikili\"><div><h4>Dosya türleri<\/h4><table><tr><th>Uzantı<\/th><th class=\"sayi\">Adet<\/th><\/tr>\n<tr><td>txt<\/td><td class=\"sayi\">40<\/td><\/tr>\n<tr><td>jpg<\/td><td class=\"sayi\">40<\/td><\/tr>\n<tr><td>sh<\/td><td class=\"sayi\">13<\/td><\/tr>\n<tr><td>(uzantisiz)<\/td><td class=\"sayi\">3<\/td><\/tr>\n<\/table><\/div><div><h4>En büyük 5 dosya<\/h4><table><tr><th class=\"sayi\">Boyut<\/th><th>Dosya<\/th><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ayse/resimler/foto_1.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ayse/resimler/foto_10.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ayse/resimler/foto_11.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ayse/resimler/foto_12.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/ayse/resimler/foto_13.jpg<\/td><\/tr>\n<\/table><\/div><\/div><\/details>\n<details><summary>mehmet &nbsp; <span class=\"rozet yok\">Hiç giriş yok<\/span><\/summary>\n<p><b>Home:<\/b> /home/mehmet &nbsp;|&nbsp; <b>Kabuk:<\/b> /bin/bash &nbsp;|&nbsp; <b>Gruplar:<\/b> mehmet<\/p>\n<p><b>Dosya:<\/b> 10 &nbsp;|&nbsp; <b>Dizin:<\/b> 3 &nbsp;|&nbsp; <b>Gizli dosya:<\/b> 3 &nbsp;|&nbsp; <b>Boyut:<\/b> 80K<\/p>\n<div class=\"ikili\"><div><h4>Dosya türleri<\/h4><table><tr><th>Uzantı<\/th><th class=\"sayi\">Adet<\/th><\/tr>\n<tr><td>txt<\/td><td class=\"sayi\">3<\/td><\/tr>\n<tr><td>jpg<\/td><td class=\"sayi\">3<\/td><\/tr>\n<tr><td>(uzantisiz)<\/td><td class=\"sayi\">3<\/td><\/tr>\n<tr><td>sh<\/td><td class=\"sayi\">1<\/td><\/tr>\n<\/table><\/div><div><h4>En büyük 5 dosya<\/h4><table><tr><th class=\"sayi\">Boyut<\/th><th>Dosya<\/th><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/mehmet/resimler/foto_1.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/mehmet/resimler/foto_2.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">10K<\/td><td>/home/mehmet/resimler/foto_3.jpg<\/td><\/tr>\n<tr><td class=\"sayi\">3.7K<\/td><td>/home/mehmet/.bashrc<\/td><\/tr>\n<tr><td class=\"sayi\">807<\/td><td>/home/mehmet/.profile<\/td><\/tr>\n<\/table><\/div><\/div><\/details>\n<details><summary>zeynep &nbsp; <span class=\"rozet aktif\">Aktif<\/span><\/summary>\n<p><b>Home:<\/b> /home/zeynep &nbsp;|&nbsp; <b>Kabuk:<\/b> /bin/bash &nbsp;|&nbsp; <b>Gruplar:<\/b> zeynep,users<\/p>\n<p><b>Dosya:<\/b> 8 &nbsp;|&nbsp; <b>Dizin:<\/b> 1 &nbsp;|&nbsp; <b>Gizli dosya:<\/b> 4 &nbsp;|&nbsp; <b>Boyut:<\/b> 601M<\/p>\n<div class=\"ikili\"><div><h4>Dosya türleri<\/h4><table><tr><th>Uzantı<\/th><th class=\"sayi\">Adet<\/th><\/tr>\n<tr><td>(uzantisiz)<\/td><td class=\"sayi\">4<\/td><\/tr>\n<tr><td>txt<\/td><td class=\"sayi\">3<\/td><\/tr>\n<tr><td>iso<\/td><td class=\"sayi\">1<\/td><\/tr>\n<\/table><\/div><div><h4>En büyük 5 dosya<\/h4><table><tr><th class=\"sayi\">Boyut<\/th><th>Dosya<\/th><\/tr>\n<tr><td class=\"sayi\">600M<\/td><td>/home/zeynep/buyuk_dosya.iso<\/td><\/tr>\n<tr><td class=\"sayi\">3.7K<\/td><td>/home/zeynep/.bashrc<\/td><\/tr>\n<tr><td class=\"sayi\">807<\/td><td>/home/zeynep/.profile<\/td><\/tr>\n<tr><td class=\"sayi\">220<\/td><td>/home/zeynep/.bash_logout<\/td><\/tr>\n<tr><td class=\"sayi\">0<\/td><td>/home/zeynep/.gizli_not<\/td><\/tr>\n<\/table><\/div><\/div><\/details>\n<h2>Anlık Oturumlar<\/h2>\n<pre>SESSION  UID USER    SEAT  LEADER CLASS   TTY   IDLE SINCE\n      2 1000 hudanur seat0 1523   user    tty2  no   -\n      7 1004 zeynep  -     4301   user    pts/1 no   -<\/pre>\n<footer>Kullanıcı Aktivite Analiz Sistemi &middot; Bash ile oluşturuldu<\/footer>\n<\/main><\/div>";
+const EKRAN = {"kullanicilar": "SISTEMDEKI GERCEK KULLANICILAR  (UID >= 1000)\n======================================================================\nKULLANICI    UID    SUDO   HESAP     KABUK      HOME DIZINI\n----------------------------------------------------------------------\nhudanur      1000   EVET   ACIK      bash       /home/hudanur\nali          1001   HAYIR  ACIK      bash       /home/ali\nayse         1002   HAYIR  ACIK      bash       /home/ayse\nmehmet       1003   HAYIR  ACIK      bash       /home/mehmet\nzeynep       1004   HAYIR  ACIK      bash       /home/zeynep\n----------------------------------------------------------------------\nToplam: 5 kullanici\n\nGRUP UYELIKLERI\n----------------------------------------------------------------------\nhudanur      : hudanur,adm,cdrom,sudo,dip,plugdev,users,lpadmin\nali          : ali\nayse         : ayse\nmehmet       : mehmet\nzeynep       : zeynep,users\n", "oturum": "ANLIK OTURUMLAR\n======================================================================\nSESSION  UID USER    SEAT  LEADER CLASS   TTY   IDLE SINCE\n      2 1000 hudanur seat0 1523   user    tty2  no   -\n      7 1004 zeynep  -     4301   user    pts/1 no   -\n\nKULLANICI BAZLI OTURUM OZETI  (pasif siniri: 30 gun)\n======================================================================\nKULLANICI     GIRIS  BASARISIZ  SON GIRIS         GUN ONCE  DURUM     \n----------------------------------------------------------------------\nhudanur          12          0  20.12.2026 09:12         0  AKTIF     \nali               3          1  12.12.2026 13:49         8  NORMAL    \nayse              1          3  12.12.2026 13:50         8  NORMAL    \nmehmet            0          0  -                        -  GIRIS_YOK \nzeynep            1          3  20.12.2026 14:03         0  AKTIF     \n\nSON 10 BASARILI GIRIS (last)\n======================================================================\nzeynep   pts/1        127.0.0.1        Sun Dec 20 14:03 - still logged in\nhudanur  tty2         local            Sun Dec 20 09:12 - still logged in\nhudanur  tty2         local            Sat Dec 19 10:05 - 18:40  (08:34)\nhudanur  tty2         local            Fri Dec 18 09:47 - 17:12  (07:25)\nhudanur  tty2         local            Thu Dec 17 13:20 - 16:02  (02:42)\nhudanur  tty2         local            Wed Dec 16 10:11 - 15:30  (05:18)\nhudanur  tty2         local            Tue Dec 15 11:02 - 19:21  (08:19)\nhudanur  tty2         local            Mon Dec 14 14:45 - 17:05  (02:19)\nhudanur  tty2         local            Sun Dec 13 09:30 - 12:48  (03:18)\nayse     pts/1        127.0.0.1        Sat Dec 12 13:50 - 13:51  (00:00)\n\nSON 10 BASARISIZ GIRIS DENEMESI (journalctl)\n======================================================================\nTARIH                      KULLANICI      IP ADRESI\n2026-12-12T11:12:31+0300   ali            127.0.0.1\n2026-12-12T13:50:02+0300   ayse           127.0.0.1\n2026-12-12T13:50:09+0300   ayse           127.0.0.1\n2026-12-12T13:50:17+0300   ayse           127.0.0.1\n2026-12-20T14:01:52+0300   zeynep         127.0.0.1\n2026-12-20T14:01:59+0300   zeynep         127.0.0.1\n2026-12-20T14:02:11+0300   zeynep         127.0.0.1\n", "home": "HOME DIZINI ANALIZI  (son 7 gun icinde degisen dosyalar sayiliyor)\n==============================================================================\nKULLANICI      DOSYA  DIZIN  GIZLI   SON_7G   BOYUT  HOME\n------------------------------------------------------------------------------\nhudanur        11665   1402      9      312    580M  /home/hudanur\nali               38      3      3       28    288K  /home/ali\nayse              96      3      3       82    720K  /home/ayse\nmehmet            10      3      3        6     80K  /home/mehmet\nzeynep             8      1      4        7    601M  /home/zeynep\n\nEN COK BULUNAN DOSYA TURLERI (ilk 5)\n==============================================================================\nhudanur      : png(3120)  js(2045)  (uzantisiz)(1610)  json(1288)  txt(940)  \nali          : txt(15)  jpg(15)  sh(5)  (uzantisiz)(3)  \nayse         : txt(40)  jpg(40)  sh(13)  (uzantisiz)(3)  \nmehmet       : txt(3)  jpg(3)  (uzantisiz)(3)  sh(1)  \nzeynep       : (uzantisiz)(4)  txt(3)  iso(1)  \n", "zeynep": "KULLANICI DETAYI: zeynep\n==============================================================\n[TEMEL BILGILER]\n  UID                    : 1004\n  Gruplar                : zeynep,users\n  Sudo yetkisi           : HAYIR\n  Hesap durumu           : ACIK\n  Kabuk                  : /bin/bash\n  Home dizini            : /home/zeynep\n\n[OTURUM BILGILERI]\n  Durum                  : AKTIF\n  Acik oturum            : 1\n  Toplam giris           : 1\n  Basarisiz deneme       : 3\n  Son giris              : 20.12.2026 14:03 (0 gun once)\n\n  Son 5 giris:\n    zeynep   pts/1        127.0.0.1        Sun Dec 20 14:03 - still logged in\n\n[HOME DIZINI]\n  Dosya sayisi           : 8\n  Dizin sayisi           : 1\n  Gizli dosya            : 4\n  Son 7 gunde degisen    : 7\n  Toplam boyut           : 601M\n\n  Dosya turleri:\n    (uzantisiz)        4 adet\n    txt                3 adet\n    iso                1 adet\n\n  En buyuk 5 dosya:\n       600M  /home/zeynep/buyuk_dosya.iso\n       3.7K  /home/zeynep/.bashrc\n        807  /home/zeynep/.profile\n        220  /home/zeynep/.bash_logout\n          0  /home/zeynep/.gizli_not\n\n  Son degisen 5 dosya:\n    2026-12-20 14:05  /home/zeynep/buyuk_dosya.iso\n    2026-12-20 14:04  /home/zeynep/.gizli_not\n    2026-12-20 14:04  /home/zeynep/odevler/odev2.txt\n    2026-12-20 14:04  /home/zeynep/odevler/odev1.txt\n    2026-12-20 13:59  /home/zeynep/.profile\n", "txt": "==================================================================================================================\n                              LINUX KULLANICI AKTIVITE ANALIZ RAPORU\n==================================================================================================================\n  Makine          : hudanur-VirtualBox\n  Isletim Sistemi : Ubuntu 26.04.1 LTS (Kernel 7.0.0-48-generic)\n  Rapor Tarihi    : 20.12.2026 14:06:12\n  Calisma Suresi  : 5 hours, 2 minutes\n  Ayarlar         : son 7 gun aktivite, 30 gun pasiflik siniri\n==================================================================================================================\n\n1) KULLANICI TABLOSU\n------------------------------------------------------------------------------------------------------------------\nKULLANICI    UID    DURUM      SUDO  HESAP     GIRIS  HATA  SON GIRIS          DOSYA  DIZIN  SON_7G   BOYUT\n------------------------------------------------------------------------------------------------------------------\nhudanur      1000   AKTIF      EVET  ACIK         12     0  20.12.2026 09:12   11665   1402     312    580M\nali          1001   NORMAL     HAYIR ACIK          3     1  12.12.2026 13:49      38      3      28    288K\nayse         1002   NORMAL     HAYIR ACIK          1     3  12.12.2026 13:50      96      3      82    720K\nmehmet       1003   GIRIS_YOK  HAYIR ACIK          0     0  -                     10      3       6     80K\nzeynep       1004   AKTIF      HAYIR ACIK          1     3  20.12.2026 14:03       8      1       7    601M\n------------------------------------------------------------------------------------------------------------------\n  GIRIS: toplam basarili giris   HATA: basarisiz giris denemesi   SON_7G: son 7 gunde degisen dosya\n\n2) OZET ISTATISTIKLER\n------------------------------------------------------------------------------------------------------------------\n  Analiz edilen kullanici                : 5\n  Su an aktif (bagli) kullanici          : 2\n  Pasif kullanici (>30 gun)              : 0\n  Hic giris yapmamis kullanici           : 1\n  Sudo yetkili kullanici                 : 1\n  Toplam basarisiz giris denemesi        : 7\n  Home dizinlerindeki toplam dosya       : 11817\n  Son 7 gunde degisen dosya              : 435\n  Home dizinlerinin toplam boyutu        : 1.2G\n  En cok dosyaya sahip kullanici         : hudanur (11665 dosya)\n\n3) UYARILAR\n------------------------------------------------------------------------------------------------------------------\n  [!] hudanur: home dizini 580M, sinir olan 500M asilmis.\n  [!] ayse: 3 basarisiz giris denemesi var (esik: 3).\n  [!] mehmet: sisteme hic giris yapmamis.\n  [!] zeynep: 3 basarisiz giris denemesi var (esik: 3).\n  [!] zeynep: home dizini 601M, sinir olan 500M asilmis.\n\n4) KULLANICI DETAYLARI\n------------------------------------------------------------------------------------------------------------------\n\n  >> hudanur  (UID 1000, kabuk /bin/bash, home /home/hudanur)\n     Gruplar        : hudanur,adm,cdrom,sudo,dip,plugdev,users,lpadmin\n     Gizli dosya    : 9\n     Dosya turleri  : png(3120) js(2045) (uzantisiz)(1610) json(1288) txt(940) jpg(612) sh(455) pdf(301) \n     En buyuk 5 dosya:\n           312M  /home/hudanur/Downloads/ubuntu-26.04-desktop.iso.part\n            96M  /home/hudanur/.cache/mozilla/firefox/cache2/entries/4F1A\n            41M  /home/hudanur/snap/firefox/common/places.sqlite\n            18M  /home/hudanur/Belgeler/sunum.pdf\n           9.2M  /home/hudanur/Resimler/ekran.png\n\n  >> ali  (UID 1001, kabuk /bin/bash, home /home/ali)\n     Gruplar        : ali\n     Gizli dosya    : 3\n     Dosya turleri  : txt(15) jpg(15) sh(5) (uzantisiz)(3) \n     En buyuk 5 dosya:\n            10K  /home/ali/resimler/foto_1.jpg\n            10K  /home/ali/resimler/foto_10.jpg\n            10K  /home/ali/resimler/foto_11.jpg\n            10K  /home/ali/resimler/foto_12.jpg\n            10K  /home/ali/resimler/foto_13.jpg\n\n  >> ayse  (UID 1002, kabuk /bin/bash, home /home/ayse)\n     Gruplar        : ayse\n     Gizli dosya    : 3\n     Dosya turleri  : txt(40) jpg(40) sh(13) (uzantisiz)(3) \n     En buyuk 5 dosya:\n            10K  /home/ayse/resimler/foto_1.jpg\n            10K  /home/ayse/resimler/foto_10.jpg\n            10K  /home/ayse/resimler/foto_11.jpg\n            10K  /home/ayse/resimler/foto_12.jpg\n            10K  /home/ayse/resimler/foto_13.jpg\n\n  >> mehmet  (UID 1003, kabuk /bin/bash, home /home/mehmet)\n     Gruplar        : mehmet\n     Gizli dosya    : 3\n     Dosya turleri  : txt(3) jpg(3) (uzantisiz)(3) sh(1) \n     En buyuk 5 dosya:\n            10K  /home/mehmet/resimler/foto_1.jpg\n            10K  /home/mehmet/resimler/foto_2.jpg\n            10K  /home/mehmet/resimler/foto_3.jpg\n           3.7K  /home/mehmet/.bashrc\n            807  /home/mehmet/.profile\n\n  >> zeynep  (UID 1004, kabuk /bin/bash, home /home/zeynep)\n     Gruplar        : zeynep,users\n     Gizli dosya    : 4\n     Dosya turleri  : (uzantisiz)(4) txt(3) iso(1) \n     En buyuk 5 dosya:\n           600M  /home/zeynep/buyuk_dosya.iso\n           3.7K  /home/zeynep/.bashrc\n            807  /home/zeynep/.profile\n            220  /home/zeynep/.bash_logout\n              0  /home/zeynep/.gizli_not\n\n5) ANLIK OTURUMLAR\n------------------------------------------------------------------------------------------------------------------\n  SESSION  UID USER    SEAT  LEADER CLASS   TTY   IDLE SINCE\n        2 1000 hudanur seat0 1523   user    tty2  no   -\n        7 1004 zeynep  -     4301   user    pts/1 no   -\n==================================================================================================================\n", "csv": "CSV RAPOR ONIZLEME: rapor_2026-12-20_14-06-12.csv\nDosyanin tamami Excel / LibreOffice ile acilabilir (ayrac: ';').\n\nKullanici  UID   Durum      Sudo   Hesap  Aktif Oturum  Toplam Giris  Son Giris         Basarisiz Giris  \nhudanur    1000  AKTIF      EVET   ACIK   1             12            20.12.2026 09:12  0                \nali        1001  NORMAL     HAYIR  ACIK   0             3             12.12.2026 13:49  1                \nayse       1002  NORMAL     HAYIR  ACIK   0             1             12.12.2026 13:50  3                \nmehmet     1003  GIRIS_YOK  HAYIR  ACIK   0             0             -                 0                \nzeynep     1004  AKTIF      HAYIR  ACIK   1             1             20.12.2026 14:03  3                \n", "liste": "rapor_2026-12-20_14-06-12.html\t16K\nrapor_2026-12-20_14-06-12.csv\t4.0K\nrapor_2026-12-20_14-06-12.txt\t8.0K\nrapor_2026-12-12_13-58-40.html\t12K\nrapor_2026-12-12_13-58-40.csv\t4.0K\nrapor_2026-12-12_13-58-40.txt\t8.0K\n", "durum": "KURULU DEGIL\n", "cron": "# Kullanici Aktivite Analiz Sistemi - otomatik gunluk rapor\nSHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n30 23 * * * root \"/home/hudanur/kullanici-analiz/analiz.sh\" -a -f hepsi >/dev/null 2>&1\n", "saat": "23:30\n", "ayarlar": "7 30 3\n", "log": "2026-12-12 13:58:40 [BILGI] Menü açıldı (arayüz: whiptail)\n2026-12-12 13:58:40 [BILGI] Analiz başlatıldı (format: hepsi)\n2026-12-12 13:58:40 [BILGI] Analiz ediliyor: hudanur\n2026-12-12 13:58:40 [BILGI] Analiz ediliyor: ali\n2026-12-12 13:58:40 [BILGI] Analiz ediliyor: ayse\n2026-12-12 13:58:40 [BILGI] Analiz ediliyor: mehmet\n2026-12-12 13:58:40 [TAMAM] Rapor oluşturuldu: /home/hudanur/kullanici-analiz/raporlar/rapor_2026-12-12_13-58-40.txt\n2026-12-12 13:58:40 [TAMAM] Rapor oluşturuldu: /home/hudanur/kullanici-analiz/raporlar/rapor_2026-12-12_13-58-40.csv\n2026-12-12 13:58:40 [TAMAM] Rapor oluşturuldu: /home/hudanur/kullanici-analiz/raporlar/rapor_2026-12-12_13-58-40.html\n2026-12-12 13:58:40 [BILGI] Menü kapatıldı\n2026-12-20 14:05:30 [BILGI] Menü açıldı (arayüz: whiptail)\n2026-12-20 14:06:12 [BILGI] Analiz başlatıldı (format: hepsi)\n2026-12-20 14:06:12 [BILGI] Analiz ediliyor: hudanur\n2026-12-20 14:06:12 [BILGI] Analiz ediliyor: ali\n2026-12-20 14:06:12 [BILGI] Analiz ediliyor: ayse\n2026-12-20 14:06:12 [BILGI] Analiz ediliyor: mehmet\n2026-12-20 14:06:12 [BILGI] Analiz ediliyor: zeynep\n2026-12-20 14:06:12 [TAMAM] Rapor oluşturuldu: /home/hudanur/kullanici-analiz/raporlar/rapor_2026-12-20_14-06-12.txt\n2026-12-20 14:06:12 [TAMAM] Rapor oluşturuldu: /home/hudanur/kullanici-analiz/raporlar/rapor_2026-12-20_14-06-12.csv\n2026-12-20 14:06:12 [TAMAM] Rapor oluşturuldu: /home/hudanur/kullanici-analiz/raporlar/rapor_2026-12-20_14-06-12.html\n2026-12-20 14:06:12 [BILGI] HTML rapor tarayıcıda açıldı (/snap/bin/firefox): /home/hudanur/kullanici-analiz/raporlar/rapor_2026-12-20_14-06-12.html\n2026-12-20 14:07:30 [TAMAM] Otomatik rapor kuruldu: her gün 23:30\n"};
 const H = "hudanur@hudanur-VirtualBox:~/kullanici-analiz$ ";
 const Z = "zeynep@hudanur-VirtualBox:~$ ";
-const SAHNE = ["Yeni kullanıcı", "Yanlış şifre", "Giriş", "Dosyalar", "Menü", "HTML rapor", "Özet"];
-const RAPOR_ADI = "rapor_2026-12-20_14-06-12.html";
+const SAHNE = ["Yeni kullanıcı", "Yanlış şifre", "Giriş", "Dosyalar", "Menü: analiz", "Menü: rapor", "Menü: diğer", "Özet"];
+const RAPOR_ADI = "rapor_2026-12-20_14-06-12";
 const MENU = [["1","Kullanıcıları listele"],["2","Oturum (giriş) analizi"],["3","Home dizini analizi"],["4","Tek kullanıcı detaylı analiz"],["5","Rapor oluştur (TXT / CSV / HTML)"],["6","Kaydedilmiş raporları görüntüle"],["7","Otomatik günlük rapor (cron)"],["8","Ayarlar"],["9","Log kayıtlarını görüntüle"],["0","Çıkış"]];
+const ANA = { tip:"menu", baslik:"Kullanıcı Aktivite Analiz Sistemi", metin:"Makine: hudanur-VirtualBox   |   Ok tuşları ile seçin, Enter ile onaylayın", liste:MENU };
+const ana = i => Object.assign({}, ANA, { hedef:i });
 const FORMAT = [["hepsi","TXT + CSV + HTML"],["txt","Düz metin raporu"],["csv","Tablo (Excel / LibreOffice)"],["html","Web sayfası (tarayıcıda açılır)"]];
+const KULLANICILAR = [["hudanur","UID 1000"],["ali","UID 1001"],["ayse","UID 1002"],["mehmet","UID 1003"],["zeynep","UID 1004"]];
+const LISTE = EKRAN.liste.trim().split("\n").map(s => s.split("\t"));
+const AYAR = EKRAN.ayarlar.trim().split(" ");
+const CRON_SAAT = EKRAN.saat.trim();
 
-// Her adım (beat): sahne no, anlatım, terminal komutları, kart durumu, whiptail / tarayıcı durumu
 const ADIMLAR = [
   { s:0, baslik:"Yeni kullanıcı ekliyoruz",
-    metin:"adduser, /etc/passwd dosyasına zeynep için bir satır ekler ve /home/zeynep klasörünü açar. Kodumuzda zeynep adı hiç geçmiyor; program kullanıcıları her çalıştığında /etc/passwd'den kendisi bulur.",
+    metin:"adduser, /etc/passwd dosyasına zeynep için bir satır ekler ve /home/zeynep klasörünü açar. Kodumuzda zeynep adı hiç geçmiyor; program kullanıcıları her çalıştığında kendisi bulur.",
     fonk:"kullanicilari_getir()  ·  kullanicilar.sh",
     komut:[{t:1, k:"sudo adduser zeynep", o:[["[sudo] password for hudanur: ","c"],"info: Adding user `zeynep' ...","info: Adding new group `zeynep' (1004) ...","info: Adding new user `zeynep' (1004) with group `zeynep (1004)' ...","info: Creating home directory `/home/zeynep' ...","info: Copying files from `/etc/skel' ...",["New password: ","c"],["Retype new password: ","c"],"passwd: password updated successfully",["(ad, oda no gibi sorular Enter ile geçildi)","c"]]}],
-    kart:{var:true, durum:"yok", giris:0, hata:0, dosya:3, son:3, boyut:16, uyari:["sisteme hiç giriş yapmamış"]},
-    parla:["rozet","m-dosya"] },
+    kart:{var:true, durum:"yok", giris:0, hata:0, dosya:3, son:3, boyut:16, uyari:["sisteme hiç giriş yapmamış"]}, parla:["rozet","m-dosya"] },
   { s:1, baslik:"Üç kez yanlış şifre",
     metin:"Her yanlış şifre sistem günlüğüne (journal) “Failed password” olarak yazılır. Program bu satırları sayar; sayı eşiğe (3) ulaşınca uyarı üretir.",
     fonk:"basarisiz_giris_sayisi()  ·  oturum.sh",
     komut:[{t:1, k:"ssh zeynep@localhost", o:[["zeynep@localhost's password: ","c"],"Permission denied, please try again.",["zeynep@localhost's password: ","c"],"Permission denied, please try again.",["zeynep@localhost's password: ","c"],["zeynep@localhost: Permission denied (publickey,password).","e"]]}],
-    kart:{hata:3, uyari:["sisteme hiç giriş yapmamış","3 başarısız giriş denemesi (eşik: 3)"]},
-    parla:["m-hata"] },
+    kart:{hata:3, uyari:["sisteme hiç giriş yapmamış","3 başarısız giriş denemesi (eşik: 3)"]}, parla:["m-hata"] },
   { s:2, baslik:"Doğru şifreyle giriş",
-    metin:"Giriş başarılı. Açık bir oturum olduğu için programın gözünde zeynep artık “Aktif”. Giriş sayısı ve son giriş zamanı da kaydedildi.",
+    metin:"Giriş başarılı. Açık bir oturum olduğu için programın gözünde zeynep artık “AKTIF”. Giriş sayısı ve son giriş zamanı da kaydedildi.",
     fonk:"kullanici_durumu()  ·  oturum.sh",
     komut:[{t:1, k:"ssh zeynep@localhost", o:[["zeynep@localhost's password: ","c"],"Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-48-generic x86_64)",["...","c"]], sonra:Z}],
-    kart:{durum:"aktif", giris:1, uyari:["3 başarısız giriş denemesi (eşik: 3)"]},
-    parla:["rozet","m-giris"] },
+    kart:{durum:"aktif", giris:1, uyari:["3 başarısız giriş denemesi (eşik: 3)"]}, parla:["rozet","m-giris"] },
   { s:3, baslik:"zeynep dosya oluşturuyor",
     metin:"Bir klasör, iki ödev dosyası ve adı noktayla başlayan gizli bir dosya. 40 gün önceye tarihlenen dosya toplam sayıya girer ama “son 7 gün” sayısına girmez.",
     fonk:"home_istatistik()  ·  dosya.sh",
-    komut:[{t:1, k:"mkdir odevler && touch odevler/odev1.txt odevler/odev2.txt .gizli_not", o:[]},
-           {t:1, k:"touch -d \"40 days ago\" odevler/eski.txt", o:[]}],
-    kart:{dosya:7, son:6, boyut:20},
-    parla:["m-dosya"] },
+    komut:[{t:1, k:"mkdir odevler && touch odevler/odev1.txt odevler/odev2.txt .gizli_not", o:[]},{t:1, k:"touch -d \"40 days ago\" odevler/eski.txt", o:[]}],
+    kart:{dosya:7, son:6, boyut:20}, parla:["m-dosya"] },
   { s:3, baslik:"600 MB'lık bir dosya",
     metin:"fallocate diskte anında 600 MB yer ayırır. Home klasörü 601 MB oldu ve ayarlardaki 500 MB sınırını aştı; program bunu uyarı olarak raporlar.",
     fonk:"home_istatistik()  ·  dosya.sh",
-    komut:[{t:1, k:"fallocate -l 600M buyuk_dosya.iso", o:[]},
-           {t:1, k:"du -sh ~", o:["601M\t/home/zeynep"]}],
-    kart:{dosya:8, son:7, boyut:614420, uyari:["3 başarısız giriş denemesi (eşik: 3)","home dizini 601M, sınır 500M aşıldı"]},
-    parla:["m-boyut","m-dosya"] },
-  { s:4, baslik:"Programın menüsü",
-    metin:"Yönetici ikinci terminalde programı parametresiz çalıştırıyor ve whiptail menüsü açılıyor. Menü ok tuşlarıyla kullanılıyor.",
+    komut:[{t:1, k:"fallocate -l 600M buyuk_dosya.iso", o:[]},{t:1, k:"du -sh ~", o:["601M\t/home/zeynep"]}],
+    kart:{dosya:8, son:7, boyut:614420, uyari:["3 başarısız giriş denemesi (eşik: 3)","home dizini 601M, sınır 500M aşıldı"]}, parla:["m-boyut","m-dosya"] },
+
+  // ------------------------------------------------ menü: analiz
+  { s:4, tur:true, baslik:"Programın menüsü",
+    metin:"Yönetici ikinci terminalde programı parametresiz çalıştırıyor; whiptail menüsü açılıyor. Ok tuşlarıyla seçilip Enter ile onaylanıyor.\nŞimdi on seçeneğin hepsine sırayla bakacağız.",
     fonk:"ana_menu()  ·  menu.sh",
     komut:[{t:2, k:"sudo ./analiz.sh", o:[["[sudo] password for hudanur: ","c"]]}],
-    wt:[{tip:"menu", baslik:"Kullanıcı Aktivite Analiz Sistemi", metin:"Makine: hudanur-VirtualBox   |   Ok tuşları ile seçin, Enter ile onaylayın", liste:MENU, sec:0}] },
-  { s:4, baslik:"5 → Rapor oluştur → html",
-    metin:"“Rapor oluştur” seçilince format soruluyor; html'i seçiyoruz. Program zeynep dahil bütün kullanıcıların verisini bu anda topluyor.",
+    ekranlar:[ana(0)] },
+  { s:4, tur:true, m:0, baslik:"1 · Kullanıcıları listele",
+    metin:"Sistemdeki gerçek kullanıcılar (UID ≥ 1000): sudo yetkisi, hesap durumu, kabuk ve gruplar.\nadduser ile eklediğimiz zeynep listede; kodda adı geçmiyor.",
+    fonk:"kullanici_listesi_yazdir()  ·  kullanicilar.sh",
+    ekranlar:[ana(0), {tip:"bilgi", baslik:"Lütfen bekleyin", metin:"Analiz yapılıyor...", sure:600}, {tip:"tb", baslik:"Kullanıcı Listesi", dosya:"kullanicilar", vurgu:/zeynep/}] },
+  { s:4, tur:true, m:1, baslik:"2 · Oturum (giriş) analizi",
+    metin:"Şu an bağlı olanlar (loginctl): zeynep pts/1 üzerinden bağlı.\nKullanıcı bazlı özet: zeynep 1 giriş, 3 başarısız deneme, durum AKTIF.",
+    fonk:"oturum_analizi_yazdir()  ·  oturum.sh",
+    ekranlar:[ana(1), {tip:"bilgi", baslik:"Lütfen bekleyin", metin:"Analiz yapılıyor...", sure:600}, {tip:"tb", baslik:"Oturum Analizi", dosya:"oturum", vurgu:/zeynep/}] },
+  { s:4, tur:true, m:1, baslik:"2 · Giriş kayıtları",
+    metin:"Aynı ekranın devamı: başarılı girişler last (wtmpdb) komutundan, yanlış şifreler journalctl'den geliyor.\nzeynep'in üç denemesi saniyesiyle burada.",
+    fonk:"giris_listesi() · basarisiz_kayitlari()",
+    ekranlar:[{tip:"tb", baslik:"Oturum Analizi", dosya:"oturum", vurgu:/zeynep/, kaydir:"SON 10 BASARILI"}] },
+  { s:4, tur:true, m:2, baslik:"3 · Home dizini analizi",
+    metin:"find ve du ile her kullanıcının dosya, dizin, gizli dosya sayısı, son 7 günde değişenler ve toplam boyut.\nzeynep: 8 dosya, 4 gizli, 601M.",
+    fonk:"dosya_analizi_yazdir()  ·  dosya.sh",
+    ekranlar:[ana(2), {tip:"bilgi", baslik:"Lütfen bekleyin", metin:"Analiz yapılıyor...", sure:600}, {tip:"tb", baslik:"Home Dizini Analizi", dosya:"home", vurgu:/zeynep/}] },
+  { s:4, tur:true, m:3, baslik:"4 · Tek kullanıcı detaylı analiz",
+    metin:"Listeden zeynep seçiliyor. Bütün bilgiler tek ekranda: temel bilgiler, oturum, home dizini, en büyük ve son değişen dosyalar.\n600M'lık dosya en üstte.",
+    fonk:"menu_tek_kullanici() → kullanici_detay_yazdir()",
+    ekranlar:[ana(3), {tip:"menu", baslik:"Kullanıcı Seç", metin:"Detaylı analiz edilecek kullanıcıyı seçin:", liste:KULLANICILAR, hedef:4}, {tip:"bilgi", baslik:"Lütfen bekleyin", metin:"Analiz yapılıyor...", sure:600}, {tip:"tb", baslik:"Kullanıcı Detayı: zeynep", dosya:"zeynep", vurgu:/buyuk_dosya|Basarisiz deneme|Durum  |Toplam boyut/}] },
+
+  // ------------------------------------------------ menü: rapor
+  { s:5, tur:true, m:4, baslik:"5 · Rapor oluştur",
+    metin:"Format soruluyor; “hepsi” seçilince aynı veriden üç dosya üretiliyor: TXT, CSV ve HTML.\nSonra HTML raporu tarayıcıda açmak isteyip istemediğimiz soruluyor.",
     fonk:"menu_rapor_olustur() → rapor_olustur()",
-    wt:[{tip:"menu", baslik:"Kullanıcı Aktivite Analiz Sistemi", metin:"Makine: hudanur-VirtualBox   |   Ok tuşları ile seçin, Enter ile onaylayın", liste:MENU, sec:0, hedef:4},
-        {tip:"menu", baslik:"Rapor Oluştur", metin:"Rapor formatını seçin:", liste:FORMAT, sec:0, hedef:3},
-        {tip:"bilgi", baslik:"Lütfen bekleyin", metin:"Rapor oluşturuluyor, lütfen bekleyin...", sure:1100},
-        {tip:"mesaj", baslik:"Rapor Hazır", metin:"Raporlar 'raporlar' klasörüne kaydedildi:\n\n  " + RAPOR_ADI, sure:1500},
-        {tip:"onay", baslik:"HTML Rapor", metin:RAPOR_ADI + "\n\nBu rapor tarayıcıda (Firefox) açılsın mı?"}] },
-  { s:5, baslik:"Genel özet", tarayici:"ozet",
-    metin:"Firefox'ta HTML rapor açıldı. zeynep'in açık oturumu “Şu an bağlı” sayısına, 3 yanlış şifresi toplam başarısız denemeye eklendi.",
-    fonk:"rapor_html()  ·  rapor.sh" },
-  { s:5, baslik:"Kullanıcı tablosunda zeynep", tarayici:"satir",
-    metin:"Terminalde gördüklerimiz tek satırda: Aktif (giriş yaptı), Başarısız 3 (yanlış şifreler), 8 dosya ve 601M (oluşturduğu dosyalar).",
-    fonk:"veri_topla()  ·  rapor.sh" },
-  { s:5, baslik:"Uyarılar", tarayici:"uyari",
-    metin:"Programın zeynep için ürettiği iki uyarı: 3 başarısız giriş ve 500 MB sınırının aşılması. Diğer kullanıcıların uyarıları da aynı kurallarla oluşuyor.",
-    fonk:"uyarilari_uret()  ·  rapor.sh" },
-  { s:5, baslik:"zeynep'in detayı", tarayici:"detay",
-    metin:"Detay bölümünde zeynep'in oluşturduğu dosyaları görüyoruz: en büyük dosya 600M'lık buyuk_dosya.iso, gizli dosya .gizli_not da sayılmış.",
-    fonk:"en_buyuk_dosyalar()  ·  dosya.sh" },
-  { s:6, ozet:true },
+    ekranlar:[ana(4), {tip:"menu", baslik:"Rapor Oluştur", metin:"Rapor formatını seçin:", liste:FORMAT, hedef:0},
+      {tip:"bilgi", baslik:"Lütfen bekleyin", metin:"Rapor oluşturuluyor, lütfen bekleyin...", sure:1000},
+      {tip:"mesaj", baslik:"Rapor Hazır", metin:"Raporlar 'raporlar' klasörüne kaydedildi:\n\n  "+RAPOR_ADI+".txt\n  "+RAPOR_ADI+".csv\n  "+RAPOR_ADI+".html\n", sure:1400},
+      {tip:"onay", baslik:"HTML Rapor", metin:RAPOR_ADI+".html\n\nBu rapor tarayıcıda (Firefox) açılsın mı?"}] },
+  { s:5, m:4, baslik:"HTML rapor: genel özet", tarayici:"ozet",
+    metin:"Firefox'ta HTML rapor açıldı. zeynep'in açık oturumu “Şu an bağlı” sayısına, 3 yanlış şifresi toplam başarısız denemeye eklendi." },
+  { s:5, m:4, baslik:"HTML rapor: kullanıcı tablosu", tarayici:"satir",
+    metin:"Terminalde gördüklerimiz tek satırda: Aktif (giriş yaptı), Başarısız 3 (yanlış şifreler), 8 dosya ve 601M (oluşturduğu dosyalar)." },
+  { s:5, m:4, baslik:"HTML rapor: uyarılar", tarayici:"uyari",
+    metin:"Programın zeynep için ürettiği iki uyarı: 3 başarısız giriş ve 500 MB sınırının aşılması. Diğer kullanıcıların uyarıları da aynı kurallarla oluşuyor." },
+  { s:5, m:4, baslik:"HTML rapor: kullanıcı detayı", tarayici:"detay",
+    metin:"Detay bölümünde zeynep'in dosyaları: en büyük dosya 600M'lık buyuk_dosya.iso, gizli dosya .gizli_not da sayılmış." },
+  { s:5, tur:true, m:4, baslik:"5 · TXT rapor",
+    metin:"Tarayıcı açılırken terminalde aynı raporun TXT hâli gösteriliyor: kullanıcı tablosu, özet istatistikler, uyarılar, detaylar ve anlık oturumlar.",
+    fonk:"rapor_txt()  ·  rapor.sh",
+    ekranlar:[{tip:"tb", baslik:"TXT Rapor", dosya:"txt", vurgu:/zeynep/}] },
+
+  // ------------------------------------------------ menü: diğer
+  { s:6, tur:true, m:5, baslik:"6 · Kaydedilmiş raporlar",
+    metin:"raporlar klasöründeki dosyalar en yeni üstte listeleniyor. CSV seçilince hizalı tablo önizlemesi açılıyor; dosyanın tamamı Excel veya LibreOffice ile açılabilir.",
+    fonk:"menu_raporlari_gor() → csv_goster()",
+    ekranlar:[ana(5), {tip:"menu", baslik:"Kaydedilmiş Raporlar", metin:"Görüntülemek istediğiniz raporu seçin (en yeni üstte):", liste:LISTE, hedef:1}, {tip:"tb", baslik:"CSV Rapor", dosya:"csv", vurgu:/zeynep/}] },
+  { s:6, tur:true, m:6, baslik:"7 · Otomatik günlük rapor (cron)",
+    metin:"Evet denince /etc/cron.d/kullanici-analiz dosyası yazılıyor. Program her gün "+CRON_SAAT+"'da kendiliğinden root olarak çalışıp üç raporu üretiyor (analiz.sh -a -f hepsi).",
+    fonk:"menu_cron() → cron_kur()  ·  zamanlama.sh",
+    ekranlar:[ana(6), {tip:"onay", baslik:"Otomatik Rapor", metin:"Durum: "+EKRAN.durum.trim()+"\n\nHer gün "+CRON_SAAT+" saatinde otomatik rapor oluşturulsun mu?", sure:1600},
+      {tip:"mesaj", baslik:"Otomatik Rapor", metin:"Kuruldu. Cron dosyası:\n/etc/cron.d/kullanici-analiz"}] },
+  { s:6, tur:true, m:7, baslik:"8 · Ayarlar",
+    metin:"Eşik değerleri config.conf'tan geliyor. Buradan değiştirilen değer yalnızca bu oturum için geçerli; girilen sayı sayi_mi ile kontrol ediliyor.",
+    fonk:"menu_ayarlar()  ·  menu.sh",
+    ekranlar:[ana(7), {tip:"menu", baslik:"Ayarlar", metin:"Değiştirmek istediğiniz ayarı seçin (sadece bu oturum için geçerlidir, kalıcı değişiklik için config.conf dosyasını düzenleyin):",
+      liste:[["1","Son kaç günün dosya aktivitesi sayılsın  (şu an: "+AYAR[0]+")"],["2","Kaç gün giriş yapmayan pasif sayılsın    (şu an: "+AYAR[1]+")"],["3","Başarısız giriş uyarı eşiği              (şu an: "+AYAR[2]+")"]], hedef:0}] },
+  { s:6, tur:true, m:8, baslik:"9 · Log kayıtları",
+    metin:"Program yaptığı her işi tarihiyle loglar/analiz.log dosyasına yazıyor: menünün açılması, analiz edilen kullanıcılar, oluşan raporlar, tarayıcı, cron.",
+    fonk:"log_yaz()  ·  ortak.sh",
+    ekranlar:[ana(8), {tip:"tb", baslik:"Log Kayıtları (son 200 satır)", dosya:"log", vurgu:/2026-12-20/}] },
+  { s:6, tur:true, m:9, baslik:"0 · Çıkış",
+    metin:"Menü kapanınca terminal eski hâline dönüyor (tput rmcup). Oluşan raporların sahipliği, sudo'yu çalıştıran kullanıcıya veriliyor.",
+    fonk:"ana_menu() → sahiplik_ayarla()",
+    ekranlar:[ana(9)], cikis:true },
+  { s:7, ozet:true },
 ];
 
 const $ = id => document.getElementById(id);
@@ -290,10 +366,10 @@ const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 let simdi = -1, anim = null;
 
-// ---------- rapor (gölge DOM içinde, sayfa stilleri karışmasın) ----------
+// ---------- rapor (gölge DOM) ----------
 const golge = $("rapor").attachShadow({mode:"open"});
 golge.innerHTML = RAPOR + `<style>
-  .isaret{outline:3px solid #E0A100;outline-offset:3px;background:#FFF4D6 !important;border-radius:8px;transition:all .3s}
+  .isaret{outline:3px solid #E0A100;outline-offset:3px;background:#FFF4D6 !important;border-radius:8px}
   tr.isaret{outline:none}
   tr.isaret td{background:#FFF4D6;font-weight:700;box-shadow:inset 0 3px #E0A100,inset 0 -3px #E0A100}
   .etk{display:inline-block;margin-left:8px;background:#E0A100;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;vertical-align:middle}
@@ -313,8 +389,7 @@ function raporIsaretle(tur) {
   } else if (tur === "uyari") {
     const u = [...golge.querySelectorAll(".uyari")].filter(d => d.textContent.includes("zeynep:"));
     u.forEach(d => d.classList.add("isaret")); hedef = u[0];
-  }
-  else if (tur === "detay") {
+  } else if (tur === "detay") {
     const d = [...golge.querySelectorAll("details")].find(x => x.querySelector("summary").textContent.trim().startsWith("zeynep"));
     d.open = true; d.classList.add("isaret"); hedef = d;
     [...d.querySelectorAll("td")].filter(td => /buyuk_dosya|gizli_not/.test(td.textContent)).forEach(td => td.parentElement.classList.add("isaret"));
@@ -327,23 +402,37 @@ function raporIsaretle(tur) {
   }
 }
 
-// ---------- sahne çubuğu ----------
+// ---------- üst çubuk ve menü haritası ----------
 SAHNE.forEach((ad, i) => {
   const b = document.createElement("button");
-  b.innerHTML = `<i>${i + 1}</i>${ad}`;
+  b.innerHTML = `<i>${i + 1}</i><span>${ad}</span>`;
+  b.title = ad;
   b.onclick = () => git(ADIMLAR.findIndex(a => a.s === i), false);
   $("sahneler").appendChild(b);
 });
+$("h-liste").innerHTML = MENU.map(([k, t]) => `<li><b>${k}</b>${esc(t)}</li>`).join("");
 function ust(i) {
   const s = i < 0 ? -1 : ADIMLAR[i].s;
   [...$("sahneler").children].forEach((b, j) => b.className = j < s ? "gecti" : j === s ? "simdi" : "");
+}
+function harita(i) {
+  const a = ADIMLAR[i] || {};
+  const gezilen = new Set();
+  for (let j = 0; j < i; j++) if (ADIMLAR[j].m !== undefined) gezilen.add(ADIMLAR[j].m);
+  [...$("h-liste").children].forEach((li, j) => {
+    li.className = j === a.m ? "simdi" : gezilen.has(j) ? "gezildi" : "";
+  });
 }
 
 // ---------- terminal ----------
 function gecmis(n) {
   const sek = {1:{satir:[], prompt:H}, 2:{satir:[], prompt:H}};
   let son = 1;
-  for (let i = 0; i < n; i++) (ADIMLAR[i].komut || []).forEach(k => { ekle(sek[k.t], k, k.o.length); if (k.sonra) sek[k.t].prompt = k.sonra; son = k.t; });
+  for (let i = 0; i < n; i++) {
+    (ADIMLAR[i].komut || []).forEach(k => { ekle(sek[k.t], k, k.o.length); if (k.sonra) sek[k.t].prompt = k.sonra; son = k.t; });
+    if (ADIMLAR[i].cikis) sek[2].satir.push("Güle güle!");
+    if (ADIMLAR[i].ekranlar) son = 2;
+  }
   return {sek, son};
 }
 function ekle(s, k, m) {
@@ -352,26 +441,57 @@ function ekle(s, k, m) {
 }
 function ciz(s, t, ek) {
   document.querySelectorAll("#sekmeler div").forEach(d => d.classList.toggle("aktif", +d.dataset.s === t));
-  const satirlar = s.satir.slice(-22);
-  $("ekran").innerHTML = satirlar.join("\n") + (satirlar.length ? "\n" : "") + (ek !== undefined ? ek : `<span class="p">${esc(s.prompt)}</span><span class="imlec"></span>`) ;
+  const satirlar = s.satir.slice(-30);
+  $("ekran").innerHTML = satirlar.join("\n") + (satirlar.length ? "\n" : "") + (ek !== undefined ? ek : `<span class="p">${esc(s.prompt)}</span><span class="imlec"></span>`);
   $("ekran").scrollTop = $("ekran").scrollHeight;
 }
 
 // ---------- whiptail ----------
+let karW = 0.6;
+function karOlc() {
+  const s = document.createElement("span");
+  s.style.cssText = "position:absolute;visibility:hidden;font:100px " + getComputedStyle(document.body).getPropertyValue("--mono");
+  s.style.fontFamily = "var(--mono)"; s.textContent = "M".repeat(50);
+  document.body.appendChild(s); karW = s.getBoundingClientRect().width / 5000; s.remove();
+}
+function wtBoyut(sutun) {
+  const w = $("wt").clientWidth - 40;
+  return Math.max(10, Math.min(18, w / ((sutun + 7) * karW)));
+}
 function wt(d, sec) {
-  const w = $("wt"); if (!d) { w.className = ""; return; }
+  const w = $("wt");
+  if (!d) { w.className = ""; w.innerHTML = ""; return; }
   w.className = "acik";
-  let ic = `<div class="wt-kutu"><div class="wt-baslik">${esc(d.baslik)}</div>`;
-  if (d.tip === "menu") {
-    ic += `<div class="wt-metin">${esc(d.metin)}</div><div class="wt-liste">` +
-      d.liste.map(([a, b], j) => `<div class="${j === sec ? "sec" : ""}">${esc(a.padEnd(6))} ${esc(b)}</div>`).join("") +
-      `</div><div class="wt-dugmeler"><span class="sec">&lt;Ok&gt;</span><span>&lt;Cancel&gt;</span></div>`;
+  let ic, sutun;
+  if (d.tip === "tb") {
+    const satirlar = EKRAN[d.dosya].replace(/\s+$/, "").split("\n").map(s => s.replace(/\s+$/, ""));
+    sutun = Math.min(112, Math.max(60, ...satirlar.map(s => s.length))) + 2;
+    ic = `<div class="wt-kutu tb"><div class="wt-baslik">${esc(d.baslik)}</div><div class="wt-tb">` +
+      satirlar.map(s => `<span${d.vurgu && d.vurgu.test(s) ? ' class="vurgu"' : ""}>${esc(s)}</span>`).join("") +
+      `</div><div class="wt-dugmeler"><span class="sec">&lt;Ok&gt;</span></div></div>`;
   } else {
-    ic += `<div class="wt-metin">${esc(d.metin)}</div>`;
-    if (d.tip === "mesaj") ic += `<div class="wt-dugmeler"><span class="sec">&lt;Ok&gt;</span></div>`;
-    if (d.tip === "onay") ic += `<div class="wt-dugmeler"><span class="sec">&lt;Evet&gt;</span><span>&lt;Hayır&gt;</span></div>`;
+    sutun = 74;
+    ic = `<div class="wt-kutu" style="width:${d.tip === "menu" ? 78 : d.tip === "bilgi" ? 60 : 74}ch"><div class="wt-baslik">${esc(d.baslik)}</div>`;
+    if (d.tip === "menu") {
+      const gen = Math.max(...d.liste.map(([a]) => a.length)) + 3;
+      ic += `<div class="wt-metin">${esc(d.metin)}</div><div class="wt-liste">` +
+        d.liste.map(([a, b], j) => `<div class="${j === sec ? "sec" : ""}">${esc(a.padEnd(gen))}${esc(b)}</div>`).join("") +
+        `</div><div class="wt-dugmeler"><span class="sec">&lt;Ok&gt;</span><span>&lt;Cancel&gt;</span></div>`;
+      sutun = 78;
+    } else {
+      ic += `<div class="wt-metin">${esc(d.metin)}</div>`;
+      if (d.tip === "mesaj") ic += `<div class="wt-dugmeler"><span class="sec">&lt;Ok&gt;</span></div>`;
+      if (d.tip === "onay") ic += `<div class="wt-dugmeler"><span class="sec">&lt;Evet&gt;</span><span>&lt;Hayır&gt;</span></div>`;
+    }
+    ic += `</div>`;
   }
-  w.innerHTML = ic + `</div>`;
+  w.innerHTML = ic;
+  w.style.fontSize = wtBoyut(sutun) + "px";
+  if (d.tip === "tb" && d.kaydir) {
+    const tb = w.querySelector(".wt-tb");
+    const hedef = [...tb.children].find(sp => sp.textContent.includes(d.kaydir));
+    if (hedef) { tb.style.scrollBehavior = "auto"; tb.scrollTop = hedef.offsetTop - tb.offsetTop - 4; tb.style.scrollBehavior = ""; }
+  }
 }
 
 // ---------- zeynep kartı ----------
@@ -381,9 +501,8 @@ function kartDurumu(n) {
   return d;
 }
 function kartCiz(d, parla) {
-  const k = $("kisi");
+  const k = $("kisi"), r = $("rozet");
   k.classList.toggle("yok", !d.var);
-  const r = $("rozet");
   if (!d.var) {
     $("k-alt").textContent = "henüz sistemde yok"; r.className = ""; r.textContent = "";
     ["m-giris","m-hata","m-dosya"].forEach(id => { $(id).querySelector("b").textContent = "–"; $(id).classList.remove("uyarili"); });
@@ -391,7 +510,7 @@ function kartCiz(d, parla) {
     $("uyarilar").innerHTML = `<p>Kullanıcı oluşturulunca program onu kendiliğinden görecek.</p>`; return;
   }
   $("k-alt").textContent = "UID 1004 · /home/zeynep";
-  const rz = {yok:["r-yok","Hiç giriş yok"], aktif:["r-aktif","Aktif"], normal:["r-normal","Normal"]}[d.durum];
+  const rz = {yok:["r-yok","Hiç giriş yok"], aktif:["r-aktif","Aktif"]}[d.durum];
   r.className = rz[0]; r.textContent = rz[1];
   $("m-giris").querySelector("b").textContent = d.giris;
   $("m-hata").querySelector("b").textContent = d.hata;
@@ -420,6 +539,11 @@ function duzen(i) {
   $("tarayici").classList.toggle("acik", tar);
   $("balon").classList.toggle("acik", tar);
   if (tar) { $("bl-baslik").textContent = a.baslik; $("bl-metin").textContent = a.metin; }
+  const tur = !!(a && a.tur);
+  $("ana").classList.toggle("tur", tur);
+  $("kisi").classList.toggle("gizli", tur);
+  $("harita").classList.toggle("gizli", !tur);
+  harita(i);
 }
 
 // ---------- adım çalıştırma ----------
@@ -436,19 +560,17 @@ function git(i, animasyonlu) {
 function sonHal(i) {
   const a = ADIMLAR[i];
   const {sek, son} = gecmis(i + 1);
-  const t = a.komut ? a.komut[a.komut.length - 1].t : (a.wt ? 2 : son);
+  const t = a.komut ? a.komut[a.komut.length - 1].t : son;
   ciz(sek[t], t);
-  if (a.wt) { const d = a.wt[a.wt.length - 1]; wt(d, d.hedef !== undefined ? d.hedef : d.sec); }
+  if (a.ekranlar && !a.cikis) { const d = a.ekranlar[a.ekranlar.length - 1]; wt(d, d.hedef !== undefined ? d.hedef : 0); }
   anlatim(a); kartCiz(kartDurumu(i + 1));
 }
 async function oynat(i) {
   const a = ADIMLAR[i], bu = {iptal:false}; anim = bu;
   const {sek, son} = gecmis(i);
-  anlatim(a); wt(null);
-  kartCiz(kartDurumu(i));
-  // önceki adım menüde kaldıysa menüyü göster
-  if (!a.komut && a.wt) ciz(sek[2], 2, "");
-  else ciz(sek[a.komut ? a.komut[0].t : son], a.komut ? a.komut[0].t : son);
+  anlatim(a); kartCiz(kartDurumu(i));
+  const t0 = a.komut ? a.komut[0].t : (a.ekranlar ? 2 : son);
+  ciz(sek[t0], t0, a.ekranlar && !a.komut ? "" : undefined);
   for (const k of a.komut || []) {
     const s = sek[k.t];
     ciz(s, k.t); await bekle(300); if (bu.iptal) return;
@@ -462,16 +584,18 @@ async function oynat(i) {
       ciz(g, k.t, ""); await bekle(170); if (bu.iptal) return;
     }
     ekle(s, k, k.o.length); if (k.sonra) s.prompt = k.sonra;
-    ciz(s, k.t); await bekle(400); if (bu.iptal) return;
+    ciz(s, k.t, a.ekranlar ? "" : undefined); await bekle(400); if (bu.iptal) return;
   }
-  for (const d of a.wt || []) {
-    ciz(sek[2], 2, ""); wt(d, d.sec); await bekle(700); if (bu.iptal) return;
-    if (d.hedef !== undefined) {
-      for (let j = d.sec + 1; j <= d.hedef; j++) { wt(d, j); await bekle(380); if (bu.iptal) return; }
-      await bekle(600); if (bu.iptal) return;
+  for (const d of a.ekranlar || []) {
+    wt(d, 0); await bekle(d.tip === "tb" ? 200 : 650); if (bu.iptal) return;
+    if (d.tip === "menu" && d.hedef !== undefined) {
+      const adim = d.hedef > 4 ? 170 : 330;
+      for (let j = 1; j <= d.hedef; j++) { wt(d, j); await bekle(adim); if (bu.iptal) return; }
+      await bekle(550); if (bu.iptal) return;
     }
     if (d.sure) { await bekle(d.sure); if (bu.iptal) return; }
   }
+  if (a.cikis) { wt(null); const g = gecmis(i + 1).sek[2]; ciz(g, 2); }
   anim = null; sonHal(i);
 }
 function ileri() {
@@ -486,6 +610,8 @@ document.addEventListener("keydown", e => {
 });
 $("b-ileri").onclick = ileri;
 $("b-geri").onclick = geri;
+addEventListener("resize", () => { if (simdi >= 0 && !anim && ADIMLAR[simdi].ekranlar) sonHal(simdi); });
+karOlc();
 git(-1, false);
 </script>
 </body>

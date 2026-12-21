@@ -1,13 +1,14 @@
 # Canlı senaryo simülasyonu
 
 Bu klasördeki `index.html`, projenin sunumunda kullanılan adım adım simülasyondur.
-Yeni bir kullanıcının (zeynep) terminalde yaptıklarını, programın whiptail menüsünü
-ve oluşan HTML raporu sırayla gösterir. Tek dosyadır; internet ya da kurulum gerektirmez.
+Yeni bir kullanıcının (zeynep) terminalde yaptıklarını, ardından programın whiptail
+menüsündeki **10 seçeneğin hepsini** ve oluşan TXT, CSV ve HTML raporları sırayla gösterir.
+Tek dosyadır; internet ya da kurulum gerektirmez.
 
 ## Nasıl açılır?
 
-- Dosyayı bilgisayara indirip çift tıklayın (Firefox, Chrome veya Edge).
-- Linux terminalinden: `xdg-open sunum/index.html`
+- Windows: dosyaya çift tıklayın (Chrome, Edge veya Firefox).
+- Linux: `xdg-open sunum/index.html`
 
 ## Kullanım
 
@@ -15,10 +16,20 @@ ve oluşan HTML raporu sırayla gösterir. Tek dosyadır; internet ya da kurulum
 |---|---|
 | `→`, `Boşluk` veya **İleri →** | Sonraki adım (animasyon sürüyorsa bitirir) |
 | `←` veya **←** | Önceki adım |
-| Üstteki sahne adları | O sahneye atlar |
+| Üstteki numaralar | O sahneye atlar |
+| Fare tekerleği | Uzun ekranlarda (rapor, log) aşağı kaydırır |
 | `F11` | Tam ekran |
+
+## Sahneler
+
+1. Yeni kullanıcı · 2. Yanlış şifre · 3. Giriş · 4. Dosyalar
+5. Menü: 1 kullanıcılar, 2 oturum analizi, 3 home dizini, 4 tek kullanıcı detayı
+6. Menü: 5 rapor oluştur (HTML rapor tarayıcıda, ardından TXT rapor)
+7. Menü: 6 kaydedilmiş raporlar (CSV), 7 cron, 8 ayarlar, 9 log, 0 çıkış
+8. Özet
 
 ## Not
 
-Terminal çıktıları ve rapordaki değerler, Ubuntu 26.04 sanal makinemize benzer **örnek
-verilerdir**. Rapor bölümü projenin kendi `rapor_html` fonksiyonuyla üretilmiştir.
+Menü ekranları ve raporlar, projenin kendi fonksiyonları çalıştırılarak üretilmiştir;
+yalnızca Linux komutlarının çıktıları (last, journalctl, loginctl ...) Ubuntu 26.04 sanal
+makinemize benzeyen **örnek verilerdir**.
