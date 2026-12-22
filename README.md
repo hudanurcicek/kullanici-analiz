@@ -65,6 +65,6 @@ sudo ./analiz.sh -z kur              # otomatik günlük rapor kur
 | Dosya istatistikleri | `find`, `du`, `sort`, `uniq`, `numfmt` |
 
 Proje Ekibi: 
-Hüda Nur Çiçek
-Fidan Imamaliyeva
+Hüda Nur Çiçek,
+Fidan Imamaliyeva,
 Oğuzhan Dündar
