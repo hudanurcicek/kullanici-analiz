@@ -64,3 +64,7 @@ sudo ./analiz.sh -z kur              # otomatik günlük rapor kur
 | Başarısız girişler | `journalctl` (sshd "Failed password" kayıtları) |
 | Dosya istatistikleri | `find`, `du`, `sort`, `uniq`, `numfmt` |
 
+Proje Ekibi: 
+Hüda Nur Çiçek
+Fidan Imamaliyeva
+Oğuzhan Dündar
