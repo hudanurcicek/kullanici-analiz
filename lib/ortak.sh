@@ -78,11 +78,30 @@ sayi_mi() {
     [[ "$1" =~ ^[0-9]+$ ]] && [[ "$1" -gt 0 ]]
 }
 
-# Program sudo ile çalıştırıldıysa oluşan dosyaların sahibini
-# sudo'yu çalıştıran asıl kullanıcıya verir (yoksa dosyalar root'a ait kalır).
+# Program root olarak çalıştığı için oluşan dosyalar root'a ait olur.
+# Bu fonksiyon dosyaların sahibini asıl kullanıcıya verir:
+#   - sudo ile çalıştırıldıysa sudo'yu çalıştıran kullanıcı ($SUDO_USER),
+#   - cron ile çalıştıysa ($SUDO_USER yok) proje klasörünün sahibi.
+# Güvenlik: sadece programın kendi oluşturduğu dosyalara (raporlar, log) ve
+# proje klasörünün içindeki klasörlere dokunur. "-o /etc" gibi bir klasör
+# verilse bile o klasörün kendisi ve içindeki diğer dosyalar değişmez.
 sahiplik_ayarla() {
-    local asil_kullanici="${SUDO_USER:-}"
-    if [[ -n "$asil_kullanici" && "$asil_kullanici" != "root" ]]; then
-        chown -R "$asil_kullanici": "$RAPOR_DIZIN" "$(dirname "$LOG_DOSYA")" 2>/dev/null
+    local kullanici="${SUDO_USER:-}" grup klasor
+    if [[ -z "$kullanici" || "$kullanici" == "root" ]]; then
+        kullanici=$(stat -c %U "$BETIK_DIZIN")
     fi
+    [[ "$kullanici" == "root" ]] && return
+    grup=$(id -gn "$kullanici" 2>/dev/null) || return
+
+    # Grup adı açıkça yazılır ("kullanici:grup"). Sadece "kullanici:" yazınca
+    # Ubuntu 26.04'teki chown grubu değiştirmiyor, dosya grubu root kalıyordu.
+    chown "$kullanici:$grup" "$LOG_DOSYA" \
+        ${OLUSAN_RAPORLAR[@]+"${OLUSAN_RAPORLAR[@]}"} 2>/dev/null
+
+    for klasor in "$RAPOR_DIZIN" "$(dirname "$LOG_DOSYA")"; do
+        klasor=$(realpath -m "$klasor")
+        if [[ "$klasor" == "$BETIK_DIZIN"/* ]]; then
+            chown -R "$kullanici:$grup" "$klasor" 2>/dev/null
+        fi
+    done
 }

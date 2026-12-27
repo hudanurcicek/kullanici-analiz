@@ -59,9 +59,9 @@ sudo ./analiz.sh -z kur              # otomatik günlük rapor kur
 | Kullanıcılar | `getent passwd`, `/etc/login.defs` |
 | Gruplar, sudo | `id -nG` |
 | Hesap durumu | `passwd -S` |
-| Anlık oturumlar | `who`, Ubuntu 26.04'te `loginctl list-sessions` |
+| Anlık oturumlar | `loginctl list-sessions` (systemd yoksa `who`) |
 | Geçmiş girişler | `last` (wtmpdb), `lastlog2` / `lastlog` |
-| Başarısız girişler | `journalctl` (sshd "Failed password" kayıtları) |
+| Başarısız girişler | `journalctl` (SSH "Failed password"; konsol, `su` ve giriş ekranı için PAM "authentication failure" kayıtları) |
 | Dosya istatistikleri | `find`, `du`, `sort`, `uniq`, `numfmt` |
 
 Proje Ekibi: 

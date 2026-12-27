@@ -10,6 +10,8 @@
 
 set -u              # tanımlanmamış değişken kullanılırsa hata ver
 umask 022           # oluşturulan dosyalar herkes tarafından okunabilsin
+export LC_NUMERIC=C # ondalık ayırıcı her zaman nokta olsun (1.2M); Türkçe
+                    # dil ayarında numfmt "1,2M" yazar, CSV'de ";" ile karışabilir
 
 # Betiğin bulunduğu klasör (nereden çalıştırılırsa çalıştırılsın doğru yolu bulur)
 BETIK_DIZIN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -45,7 +47,7 @@ Parametre verilmezse menü arayüzü açılır.
 
 Seçenekler:
   -a              Menüyü açmadan tüm kullanıcılar için rapor oluştur
-  -u KULLANICI    Sadece bu kullanıcıyı analiz et (-a ile birlikte kullanılır)
+  -u KULLANICI    Sadece bu kullanıcıyı analiz et (menüsüz rapor üretir)
   -f FORMAT       Rapor formatı: txt | csv | html | hepsi   (varsayılan: $VARSAYILAN_FORMAT)
   -d GUN          Son kaç günde değişen dosyalar sayılsın   (varsayılan: $SON_GUN)
   -p GUN          Kaç gün giriş yapmayan pasif sayılsın      (varsayılan: $PASIF_GUN)

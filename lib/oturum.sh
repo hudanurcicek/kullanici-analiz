@@ -3,40 +3,55 @@
 # lib/oturum.sh - Oturum (login) bilgisi analiz modülü
 #
 # Kaynaklar:
-#   who / loginctl      -> şu an bağlı kullanıcılar (26.04'te loginctl)
+#   loginctl / who      -> şu an bağlı kullanıcılar (önce loginctl, yoksa who)
 #   last                -> geçmiş başarılı girişler
 #                          (Ubuntu 26.04'te wtmpdb, eski sürümlerde util-linux)
 #   lastlog2 / lastlog  -> her kullanıcının son giriş zamanı
-#   journalctl          -> başarısız giriş denemeleri (sshd "Failed password")
+#   journalctl          -> başarısız giriş denemeleri: SSH ("Failed password"),
+#                          konsol (login), su ve grafik giriş ekranı (gdm)
 #
 # Not: LC_ALL=C ile komutların çıktısı her zaman İngilizce/standart biçimde
 #      gelir (Dec, Sat ...); böylece awk ile güvenle ayrıştırabiliriz.
 # ==============================================================================
 
+# loginctl_oturumlari -> systemd'nin tuttuğu oturum tablosu (başlık satırıyla).
+# Sadece gerçek kullanıcı oturumları alınır: CLASS sütunu "user" ile başlayanlar.
+# "manager" (arka plan servisi) ve "greeter" (giriş ekranı) satırları atlanır.
+# CLASS sütunu olmayan eski systemd sürümlerinde bütün satırlar alınır.
+# systemd çalışmıyorsa (loginctl yoksa ya da hata verirse) hiçbir şey yazmaz.
+loginctl_oturumlari() {
+    komut_var loginctl || return
+    LC_ALL=C loginctl list-sessions --no-pager 2>/dev/null | awk '
+        NR == 1 { for (i = 1; i <= NF; i++) if ($i == "CLASS") c = i
+                  if ($1 == "SESSION") print; next }
+        NF == 0 || / listed\.?$/ { next }
+        c == 0 || $c ~ /^user/ { print }'
+}
+
 # Şu an açık olan oturumları listeler.
-# Eski Ubuntu'da "who" yeterli. Ubuntu 26.04'te "who" boş döner; oturumlar
-# systemd tarafından tutulur ve "loginctl list-sessions" ile görülür.
-# ("manager" satırları gerçek oturum değil, arka plan servisidir; atlanır.)
+# Önce loginctl kullanılır: Ubuntu 26.04'te "who" her zaman doğru bilgi
+# vermiyor (boş dönebiliyor ya da gerçek oturumları göstermiyor).
+# loginctl yoksa (systemd olmayan sistemler) "who" kullanılır.
 anlik_oturumlar() {
-    local sonuc
-    sonuc=$(LC_ALL=C who 2>/dev/null)
-    if [[ -n "$sonuc" ]]; then
-        echo "$sonuc"
-    elif komut_var loginctl; then
-        LC_ALL=C loginctl list-sessions --no-pager 2>/dev/null |
-            grep -v -w -e manager -e listed | grep -v '^$'
+    local tablo
+    tablo=$(loginctl_oturumlari)
+    if [[ -n "$tablo" ]]; then
+        (( $(wc -l <<< "$tablo") > 1 )) && echo "$tablo"
+    else
+        LC_ALL=C who 2>/dev/null
     fi
 }
 
 # Kullanıcının şu anki açık oturum sayısı
-#   who çıktısında kullanıcı adı 1. sütunda,
-#   loginctl çıktısında 3. sütunda (SESSION UID USER ...) bulunur.
+#   loginctl tablosunda kullanıcı adı 3. sütunda (SESSION UID USER ...),
+#   who çıktısında 1. sütunda bulunur.
 aktif_oturum_sayisi() {
-    if [[ -n "$(LC_ALL=C who 2>/dev/null)" ]]; then
-        LC_ALL=C who | awk -v u="$1" '$1 == u {c++} END {print c+0}'
+    local tablo
+    tablo=$(loginctl_oturumlari)
+    if [[ -n "$tablo" ]]; then
+        awk -v u="$1" 'NR > 1 && $3 == u {c++} END {print c+0}' <<< "$tablo"
     else
-        LC_ALL=C loginctl list-sessions --no-legend --no-pager 2>/dev/null |
-            grep -v -w manager | awk -v u="$1" '$3 == u {c++} END {print c+0}'
+        LC_ALL=C who 2>/dev/null | awk -v u="$1" '$1 == u {c++} END {print c+0}'
     fi
 }
 
@@ -52,15 +67,25 @@ toplam_giris_sayisi() {
     giris_listesi | awk -v u="$1" '$1 == u {c++} END {print c+0}'
 }
 
-# Başarısız SSH giriş denemelerini sistem günlüğünden okur.
-# Çıktı satırı: "2026-12-12T13:50:00+0300 ayse 127.0.0.1"
-# Günlükteki örnek satır:
+# Başarısız giriş denemelerini sistem günlüğünden (journal) okur.
+# Çıktı satırı: "TARIH KULLANICI KAYNAK"  (kaynak: IP adresi ya da terminal)
+#   2026-12-12T13:50:00+0300 ayse 127.0.0.1
+#   2026-12-27T15:02:11+0300 ali /dev/pts/1
+#
+# 1) SSH (sshd) her yanlış şifreyi şöyle yazar:
 #   ... sshd-session[11841]: Failed password for ayse from 127.0.0.1 port 53548 ssh2
 #   ... sshd-session[11841]: Failed password for invalid user bob from 10.0.0.5 ...
+# 2) Konsol girişi (login), su ve grafik giriş ekranı (gdm) PAM üzerinden yazar:
+#   ... su[2310]: pam_unix(su:auth): authentication failure; logname=hudanur ... user=ali
+#   SSH de aynı denemeyi ayrıca "pam_unix(sshd:auth)" olarak yazdığı için
+#   o satırlar atlanır; böylece bir deneme iki kez sayılmaz.
+# (gdm sürecinin adı günlükte 15 karakterle kısaltılır: gdm-session-wor)
 basarisiz_kayitlari() {
     journalctl --no-pager -q -o short-iso \
-        _COMM=sshd _COMM=sshd-session _COMM=sshd-auth 2>/dev/null |
-    awk '/Failed password for/ {
+        _COMM=sshd _COMM=sshd-session _COMM=sshd-auth \
+        _COMM=login _COMM=su _COMM=gdm-session-wor 2>/dev/null |
+    awk '
+        /Failed password for/ {
             kullanici = ""; ip = "-"
             for (i = 1; i <= NF; i++) {
                 if ($i == "for" && kullanici == "") {
@@ -70,6 +95,16 @@ basarisiz_kayitlari() {
                 if ($i == "from") ip = $(i+1)
             }
             print $1, kullanici, ip
+            next
+        }
+        /pam_unix\(.*:auth\): authentication failure/ && !/pam_unix\(sshd/ {
+            kullanici = ""; kaynak = "-"
+            for (i = 1; i <= NF; i++) {
+                if ($i ~ /^user=/)  kullanici = substr($i, 6)
+                if ($i ~ /^tty=./)  kaynak = substr($i, 5)
+                if ($i ~ /^rhost=./) kaynak = substr($i, 7)
+            }
+            if (kullanici != "") print $1, kullanici, kaynak
         }'
 }
 
@@ -86,10 +121,12 @@ basarisiz_giris_sayisi() {
 #    Son 5 alanı alıp "2026-12-12 13:49:24 +0300" biçimine çeviriyoruz.
 # 2. yöntem: last -F (tam tarih). Örnek:
 #      hudanur tty2 local Sat Dec 12 13:24:10 2026 - still logged in
-# 3. yöntem: last (yıl yazmaz, bu yıl kabul edilir). Örnek:
+# 3. yöntem: last (yıl yazmaz). Örnek:
 #      hudanur tty2 local Sat Dec 12 13:24 - still logged in
+#    Önce bu yıl kabul edilir; çıkan tarih gelecekte kalıyorsa (örneğin
+#    ocak ayında aralıktaki bir girişe bakılıyorsa) geçen yıl kabul edilir.
 son_giris_epoch() {
-    local kullanici="$1" tarih="" komut
+    local kullanici="$1" tarih="" komut epoch yil_tahmini=0
 
     # Ay adını (Jan, Feb ...) sayıya çeviren awk kodu; aşağıda tekrar kullanılıyor
     local ay_cevir='function ay(a) { return (index("JanFebMarAprMayJunJulAugSepOctNovDec", a) + 2) / 3 }'
@@ -127,9 +164,15 @@ son_giris_epoch() {
                         exit
                     }
             }')
+        yil_tahmini=1
     fi
 
-    if [[ -n "$tarih" ]] && date -d "$tarih" +%s 2>/dev/null; then
+    if [[ -n "$tarih" ]] && epoch=$(date -d "$tarih" +%s 2>/dev/null); then
+        if (( yil_tahmini == 1 && epoch > $(date +%s) )); then
+            tarih="$(( ${tarih:0:4} - 1 ))${tarih:4}"
+            epoch=$(date -d "$tarih" +%s)
+        fi
+        echo "$epoch"
         return
     fi
     echo 0
@@ -198,7 +241,7 @@ oturum_analizi_yazdir() {
     local kayitlar
     kayitlar=$(basarisiz_kayitlari | tail -n 10)
     if [[ -n "$kayitlar" ]]; then
-        printf "%-26s %-14s %s\n" "TARIH" "KULLANICI" "IP ADRESI"
+        printf "%-26s %-14s %s\n" "TARIH" "KULLANICI" "KAYNAK (IP / TERMINAL)"
         echo "$kayitlar" | awk '{printf "%-26s %-14s %s\n", $1, $2, $3}'
     else
         echo "Kayit yok."

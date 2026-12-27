@@ -295,6 +295,7 @@ EOF
         while IFS='|' read -r ad uid gruplar sudo hesap aktif giris epoch basarisiz durum \
                               dosya dizin gizli son kb okunur home kabuk; do
             genislik=$(( dosya * 100 / en_fazla ))
+            ad=$(html_kacis <<< "$ad")
             echo "<tr><td><b>$ad</b></td><td class=\"sayi\">$uid</td><td>$(durum_rozeti "$durum")</td>"
             echo "<td>$sudo</td><td>$hesap</td><td class=\"sayi\">$giris</td><td class=\"sayi\">$basarisiz</td>"
             echo "<td>$(tarih_yaz "$epoch")</td><td class=\"sayi\">$dosya</td>"
@@ -313,8 +314,8 @@ EOF
         echo "<h2>Kullanıcı Detayları</h2>"
         while IFS='|' read -r ad uid gruplar sudo hesap aktif giris epoch basarisiz durum \
                               dosya dizin gizli son kb okunur home kabuk; do
-            echo "<details><summary>$ad &nbsp; $(durum_rozeti "$durum")</summary>"
-            echo "<p><b>Home:</b> $(echo "$home" | html_kacis) &nbsp;|&nbsp; <b>Kabuk:</b> $kabuk &nbsp;|&nbsp; <b>Gruplar:</b> $gruplar</p>"
+            echo "<details><summary>$(html_kacis <<< "$ad") &nbsp; $(durum_rozeti "$durum")</summary>"
+            echo "<p><b>Home:</b> $(html_kacis <<< "$home") &nbsp;|&nbsp; <b>Kabuk:</b> $(html_kacis <<< "$kabuk") &nbsp;|&nbsp; <b>Gruplar:</b> $(html_kacis <<< "$gruplar")</p>"
             echo "<p><b>Dosya:</b> $dosya &nbsp;|&nbsp; <b>Dizin:</b> $dizin &nbsp;|&nbsp; <b>Gizli dosya:</b> $gizli &nbsp;|&nbsp; <b>Boyut:</b> $okunur</p>"
             echo '<div class="ikili"><div><h4>Dosya türleri</h4><table><tr><th>Uzantı</th><th class="sayi">Adet</th></tr>'
             while read -r sayi tur; do
