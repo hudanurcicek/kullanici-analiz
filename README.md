@@ -41,6 +41,7 @@ sudo apt install -y whiptail tree openssh-server wtmpdb libpam-wtmpdb lastlog2 l
 chmod +x analiz.sh test/*.sh
 sudo ./test/test_kullanici_olustur.sh   # (isteğe bağlı) test kullanıcıları
 sudo ./test/test_temizle.sh             # (isteğe bağlı) test kullanıcılarını sil
+bash test/test_fonksiyonlar.sh          # (isteğe bağlı) fonksiyon testleri, sudo gerekmez
 ```
 
 ## Kullanım
@@ -63,6 +64,18 @@ sudo ./analiz.sh -z kur              # otomatik günlük rapor kur
 | Geçmiş girişler | `last` (wtmpdb), `lastlog2` / `lastlog` |
 | Başarısız girişler | `journalctl` (SSH "Failed password"; konsol, `su` ve giriş ekranı için PAM "authentication failure" kayıtları) |
 | Dosya istatistikleri | `find`, `du`, `sort`, `uniq`, `numfmt` |
+
+## Ubuntu 26.04 Uyumluluğu
+Ubuntu 26.04'te bazı klasik giriş kayıt komutları değişti. Program bu farkları şöyle karşılar:
+
+| Bilgi | Eski yöntem | Ubuntu 26.04'te durum | Programın kullandığı |
+|---|---|---|---|
+| Anlık oturumlar | `who` | `who` her zaman gerçek oturumları göstermiyor | `loginctl list-sessions` (yalnızca `user` sınıfı), yoksa `who` |
+| Geçmiş girişler | `last` (`/var/log/wtmp`) | `last` artık wtmpdb veritabanını okuyor | `last -w`, desteklenmiyorsa `last` |
+| Son giriş zamanı | `lastlog` | `lastlog` yok, yerine `lastlog2` | `lastlog2` → `lastlog` → `last -F` → `last` |
+| Başarısız girişler | `lastb` (`/var/log/btmp`) | `lastb` ve btmp dosyası yok | `journalctl` (SSH, konsol, `su`, giriş ekranı) |
+
+Komut çıktıları `LC_ALL=C` ile okunur; böylece Türkçe dil ayarında da tarih ve sütun başlıkları doğru ayrıştırılır.
 
 Proje Ekibi: 
 Hüda Nur Çiçek,
